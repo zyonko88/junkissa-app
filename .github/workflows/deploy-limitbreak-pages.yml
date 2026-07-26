@@ -2,7 +2,7 @@ name: Deploy MarvelousOne site to GitHub Pages
 
 on:
   push:
-    branches: ["claude/limitbreak-site-upgrade-cdsdyz"]
+    branches: ["main"]
     paths:
       - "limitbreak-site/**"
       - ".github/workflows/deploy-limitbreak-pages.yml"
