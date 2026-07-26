@@ -21,9 +21,11 @@
 <meta property="og:description" content="マーベラスワン乳酸菌は、100%国産大豆を4種の植物由来乳酸菌で発酵。500mlあたり1兆5000億個以上の乳酸菌と大豆イソフラボン(アグリコン型)を含有する高濃度・高吸収の乳酸菌含有食品です。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://www.limitbreak.co.jp/">
+<meta property="og:image" content="https://www.limitbreak.co.jp/marvelousone-bottle.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="マーベラスワン乳酸菌｜100%国産大豆の高濃度・植物由来乳酸菌">
 <meta name="twitter:description" content="100%国産大豆を4種の植物由来乳酸菌で発酵させた高濃度・高吸収の乳酸菌含有食品「マーベラスワン乳酸菌」。">
+<meta name="twitter:image" content="https://www.limitbreak.co.jp/marvelousone-bottle.webp">
 
 <!-- ===== 構造化データ(JSON-LD) — 検索エンジン & AI検索の理解を助ける ===== -->
 <script type="application/ld+json">
@@ -53,6 +55,7 @@
       "name": "マーベラスワン乳酸菌 (MarvelousOne)",
       "alternateName": ["マーヴェラスワン", "MarvelousOne", "マーベラスワン"],
       "brand": { "@type": "Brand", "name": "MarvelousOne" },
+      "image": "https://www.limitbreak.co.jp/marvelousone-bottle.webp",
       "category": "植物由来乳酸菌含有食品",
       "description": "100%国産大豆だけを原料に、4種の植物由来乳酸菌で発酵させた高濃度・高吸収の乳酸菌含有食品。500mlあたり1兆5000億個以上の植物性乳酸菌と、大豆イソフラボン(アグリコン型)を含有します。",
       "material": "国産大豆(豆乳)",
@@ -172,8 +175,23 @@
     pointer-events:none;
   }
   .hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:80px}
-  .hero h1{font-size:clamp(1.7rem,6vw,4rem);line-height:1.38;margin:22px 0 26px;word-break:break-word}
-  @media(max-width:520px){.hero h1{font-size:1.72rem}}
+  .hero-grid{display:grid;grid-template-columns:1.28fr .72fr;gap:44px;align-items:center}
+  .hero-photo{position:relative;display:flex;justify-content:center}
+  .hero-photo img{
+    max-height:78vh;width:auto;border-radius:10px;
+    filter:drop-shadow(0 40px 60px rgba(0,0,0,.55));
+  }
+  .hero-photo::before{
+    content:"";position:absolute;width:74%;height:74%;top:8%;left:13%;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,75,.28),transparent 68%);filter:blur(14px);z-index:-1;
+  }
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-photo{order:-1}
+    .hero-photo img{max-height:52vh}
+  }
+  .hero h1{font-size:clamp(1.7rem,4vw,3.05rem);line-height:1.42;margin:22px 0 26px;word-break:normal;overflow-wrap:anywhere}
+  @media(max-width:520px){.hero h1{font-size:1.68rem}}
   .hero h1 .thin{color:var(--muted);font-size:.5em;display:block;letter-spacing:.1em;margin-bottom:14px}
   .hero p.lead{max-width:620px;color:var(--muted);font-size:1.02rem;overflow-wrap:anywhere;line-break:strict}
   .hero-badges{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 40px}
@@ -228,22 +246,9 @@
   .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
   @media(max-width:880px){.split{grid-template-columns:1fr;gap:40px}}
   .product-visual{
-    aspect-ratio:4/5;border-radius:8px;border:1px solid var(--line);position:relative;overflow:hidden;
-    background:
-      radial-gradient(80% 60% at 50% 30%,rgba(201,162,75,.22),transparent 60%),
-      linear-gradient(160deg,#1d1913,#0d0b08);
-    display:grid;place-items:center;box-shadow:var(--shadow)
+    border-radius:8px;border:1px solid var(--line);position:relative;overflow:hidden;box-shadow:var(--shadow)
   }
-  .bottle{
-    width:130px;height:78%;border-radius:14px 14px 22px 22px;
-    background:linear-gradient(180deg,rgba(244,236,221,.14),rgba(201,162,75,.08));
-    border:1px solid var(--line);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:26px;
-    backdrop-filter:blur(2px)
-  }
-  .bottle::before{content:"";position:absolute;top:-22px;width:44px;height:26px;background:#2a2318;border:1px solid var(--line);border-radius:4px}
-  .bottle .label{width:78%;background:rgba(14,12,9,.7);border:1px solid var(--gold-deep);border-radius:4px;padding:16px 10px;text-align:center}
-  .bottle .label b{font-family:var(--serif);color:var(--gold-soft);font-size:1rem;letter-spacing:.1em;display:block}
-  .bottle .label small{color:var(--muted);font-size:.6rem;letter-spacing:.24em}
+  .product-visual img{width:100%;height:auto;display:block}
   .feat-list{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:18px}
   .feat-list li{display:flex;gap:16px;align-items:flex-start}
   .feat-list .chk{color:var(--gold);flex:none;font-size:1.05rem;margin-top:2px}
@@ -323,26 +328,32 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow reveal">100% 国産大豆 ／ 植物由来乳酸菌</div>
-    <h1 class="reveal">
-      <span class="thin">高濃度・高吸収の乳酸菌習慣</span>
-      <span class="gold">マーベラスワン乳酸菌</span>で、<br>毎日を、内側から満たす。
-    </h1>
-    <p class="lead reveal">
-      マーベラスワン乳酸菌（MarvelousOne）は、<b class="gold">100%国産大豆</b>だけを原料に、
-      <b class="gold">4種の植物由来乳酸菌</b>でじっくり発酵させた乳酸菌含有食品。
-      500mlあたり<b class="gold">1兆5000億個以上</b>の植物性乳酸菌と、吸収されやすいアグリコン型の大豆イソフラボンを含みます。
-    </p>
-    <div class="hero-badges reveal">
-      <span>◆ 100%国産大豆</span>
-      <span>◆ 植物性乳酸菌</span>
-      <span>◆ 高濃度 1兆5000億個以上／500ml</span>
-      <span>◆ 原材料は豆乳のみ</span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow reveal">100% 国産大豆 ／ 植物由来乳酸菌</div>
+      <h1 class="reveal">
+        <span class="thin">高濃度・高吸収の乳酸菌習慣</span>
+        <span class="gold">マーベラスワン乳酸菌</span>で、<br>毎日を、内側から満たす。
+      </h1>
+      <p class="lead reveal">
+        マーベラスワン乳酸菌（MarvelousOne）は、<b class="gold">100%国産大豆</b>だけを原料に、
+        <b class="gold">4種の植物由来乳酸菌</b>でじっくり発酵させた乳酸菌含有食品。
+        500mlあたり<b class="gold">1兆5000億個以上</b>の植物性乳酸菌と、吸収されやすいアグリコン型の大豆イソフラボンを含みます。
+      </p>
+      <div class="hero-badges reveal">
+        <span>◆ 100%国産大豆</span>
+        <span>◆ 植物性乳酸菌</span>
+        <span>◆ 高濃度 1兆5000億個以上／500ml</span>
+        <span>◆ 原材料は豆乳のみ</span>
+      </div>
+      <div class="btn-row reveal">
+        <a class="btn btn-gold" href="#contact">マーベラスワン乳酸菌を購入・相談する</a>
+        <a class="btn btn-ghost" href="#about">くわしく知る</a>
+      </div>
     </div>
-    <div class="btn-row reveal">
-      <a class="btn btn-gold" href="#contact">マーベラスワン乳酸菌を購入・相談する</a>
-      <a class="btn btn-ghost" href="#about">くわしく知る</a>
+    <div class="hero-photo reveal">
+      <img src="marvelousone-bottle.webp" width="820" height="1230"
+           alt="マーベラスワン乳酸菌 MarvelousOne 500mlボトル｜100%国産大豆・植物由来乳酸菌">
     </div>
   </div>
 </section>
@@ -405,12 +416,8 @@
   <div class="wrap">
     <div class="split">
       <div class="product-visual reveal">
-        <div class="bottle">
-          <div class="label">
-            <b>MarvelousOne</b>
-            <small>PLANT LACTIC</small>
-          </div>
-        </div>
+        <img src="marvelousone-bottle.webp" width="820" height="1230"
+             alt="マーベラスワン乳酸菌 MarvelousOne 500mlボトルの商品写真">
       </div>
       <div class="reveal">
         <div class="eyebrow">PRODUCT — マーベラスワン乳酸菌 500ml</div>
