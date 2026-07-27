@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>株式会社Limit Break｜植物の力で健康の限界を超える｜マーベラスワン乳酸菌</title>
+<title>株式会社Limit Break｜共に、限界を超える。｜マーベラスワン乳酸菌・グリストバニッシュPRO</title>
 
 <!-- ===== SEO / AI検索(LLMO/GEO)最適化 ===== -->
-<meta name="description" content="株式会社Limit Breakは、業務改善・マーケティング・人材育成などのコンサルティングで企業の売上向上・コスト削減・品質向上を支援します。健康食品事業として高濃度・植物由来の乳酸菌含有食品「マーベラスワン乳酸菌(MarvelousOne)」も展開。お客様と共に、限界を超える。">
-<meta name="keywords" content="株式会社Limit Break,リミットブレイク,業務改善,マーケティング支援,人材育成,コンサルティング,マーベラスワン乳酸菌,MarvelousOne,健康食品">
+<meta name="description" content="株式会社Limit Breakは、業務改善・マーケティング・人材育成などのコンサルティングで企業の売上向上・コスト削減・品質向上を支援します。自社製品として、植物由来乳酸菌含有食品「マーベラスワン乳酸菌」と業務用油分分解洗浄剤「グリストバニッシュPRO」も展開。お客様と共に、限界を超える。">
+<meta name="keywords" content="株式会社Limit Break,リミットブレイク,業務改善,マーケティング支援,人材育成,コンサルティング,マーベラスワン乳酸菌,グリストバニッシュPRO,健康食品">
 <meta name="author" content="株式会社Limit Break">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://www.limitbreak.co.jp/">
@@ -47,14 +47,24 @@
         "addressCountry": "JP"
       },
       "identifier": "8011601023802",
-      "makesOffer": {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Product",
-          "name": "マーベラスワン乳酸菌 (MarvelousOne)",
-          "url": "https://www.limitbreak.co.jp/marvelousone/"
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "マーベラスワン乳酸菌 (MarvelousOne)",
+            "url": "https://www.limitbreak.co.jp/marvelousone/"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": "グリストバニッシュPRO",
+            "url": "https://www.limitbreak.co.jp/grist-vanish-pro/"
+          }
         }
-      }
+      ]
     },
     {
       "@type": "WebSite",
@@ -142,9 +152,19 @@
   /* product feature */
   .product{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .product .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
-  @media(max-width:880px){.product .split{grid-template-columns:1fr;gap:36px}}
+  .product .split.rev{grid-template-columns:1.15fr .85fr}
+  @media(max-width:880px){.product .split,.product .split.rev{grid-template-columns:1fr;gap:36px}}
   .product-photo{position:relative;border-radius:10px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
   .product-photo img{width:100%;height:auto;display:block}
+  .product-visual-alt{aspect-ratio:4/5;border-radius:10px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow);
+    background:radial-gradient(90% 70% at 50% 22%,rgba(201,162,75,.22),transparent 60%),linear-gradient(160deg,#1d1913,#0d0b08);
+    display:grid;place-items:center;text-align:center;padding:30px;transition:.4s}
+  .product-visual-alt:hover{border-color:var(--gold-deep)}
+  .pv-mark{width:78px;height:78px;border-radius:50%;border:1px solid var(--gold-deep);color:var(--gold-soft);
+    display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem;letter-spacing:.05em;margin:0 auto 22px}
+  .pv-en{color:var(--gold);letter-spacing:.28em;font-size:.78rem;margin-bottom:12px}
+  .pv-jp{font-family:var(--serif);color:var(--cream);font-size:clamp(1.4rem,3.2vw,1.9rem);letter-spacing:.06em;line-height:1.5}
+  .pv-tag{margin-top:20px;display:inline-block;border:1px solid var(--gold-deep);color:var(--gold-soft);font-size:.72rem;letter-spacing:.16em;padding:6px 14px;border-radius:40px}
   .badge{display:inline-block;border:1px solid var(--gold-deep);color:var(--gold-soft);font-size:.72rem;letter-spacing:.18em;padding:6px 14px;border-radius:40px;margin-bottom:18px}
   .product h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:8px}
   .product .en{color:var(--gold);letter-spacing:.24em;font-size:.8rem;margin-bottom:18px}
@@ -246,9 +266,9 @@
         <p>企業競争力を高める人材育成のノウハウを提供。組織の力を引き出し、持続的な成長を支えます。</p>
       </div>
       <div class="card reveal">
-        <div class="ic">健</div>
-        <h3>健康食品事業</h3>
-        <p>100%国産大豆の植物由来乳酸菌「<a class="gold" href="marvelousone/" style="text-decoration:underline">マーベラスワン乳酸菌</a>」の企画・開発・販売を行っています。</p>
+        <div class="ic">製</div>
+        <h3>自社製品事業</h3>
+        <p>健康食品「<a class="gold" href="marvelousone/" style="text-decoration:underline">マーベラスワン乳酸菌</a>」や業務用「<a class="gold" href="grist-vanish-pro/" style="text-decoration:underline">グリストバニッシュPRO</a>」など、自社製品の企画・開発・販売を行っています。</p>
       </div>
     </div>
   </div>
@@ -257,12 +277,19 @@
 <!-- PRODUCT -->
 <section class="sec product" id="product">
   <div class="wrap">
-    <div class="split">
+    <div class="sec-head center reveal">
+      <div class="eyebrow">PRODUCTS — 製品</div>
+      <h2>製品ラインナップ</h2>
+      <p>健康食品から業務用の環境衛生ソリューションまで、確かな品質の製品をお届けします。</p>
+    </div>
+
+    <!-- マーベラスワン乳酸菌 -->
+    <div class="split" style="margin-bottom:90px">
       <a class="product-photo reveal" href="marvelousone/" aria-label="マーベラスワン乳酸菌の製品ページへ">
         <img src="marvelousone-bottle.webp" width="820" height="1230" alt="マーベラスワン乳酸菌 MarvelousOne 500mlボトル">
       </a>
       <div class="reveal">
-        <span class="badge">主力製品 / FLAGSHIP PRODUCT</span>
+        <span class="badge">健康食品 / HEALTH</span>
         <div class="en">MARVELOUS ONE</div>
         <h2><span class="gold">マーベラスワン乳酸菌</span></h2>
         <p style="color:var(--muted)">
@@ -280,6 +307,36 @@
         </div>
       </div>
     </div>
+
+    <!-- グリストバニッシュPRO -->
+    <div class="split rev">
+      <div class="reveal">
+        <span class="badge">業務用 / 油分分解洗浄剤</span>
+        <div class="en">GRIST VANISH PRO</div>
+        <h2><span class="gold">グリストバニッシュPRO</span></h2>
+        <p style="color:var(--muted)">
+          油脂成分そのものを「水」と「酸素ガス」に分解する油分分解洗浄剤。粉末をお湯に溶かして投入するだけで、
+          重労働も危険な薬品も不要。木下威征シェフ（AU GAMIN DE TOKIO）も推薦する、人手不足の厨房のための一本です。
+        </p>
+        <ul class="plist">
+          <li><span class="chk">✦</span>消臭エビデンス：臭気値842→210（POLFA測定）</li>
+          <li><span class="chk">✦</span>作業時間：約2時間→15分に短縮</li>
+          <li><span class="chk">✦</span>毒劇法の対象外成分・手袋なしでも扱える安全性</li>
+          <li><span class="chk">✦</span>HACCP義務化に対応</li>
+        </ul>
+        <div class="btn-row" style="margin-top:6px">
+          <a class="btn btn-gold" href="grist-vanish-pro/">製品ページを見る（シェフの声・よくある質問）</a>
+        </div>
+      </div>
+      <a class="product-visual-alt reveal" href="grist-vanish-pro/" aria-label="グリストバニッシュPROの製品ページへ">
+        <div class="pv-inner">
+          <div class="pv-mark">GV<br>PRO</div>
+          <div class="pv-en">GRIST VANISH PRO</div>
+          <div class="pv-jp">グリストバニッシュ<br>PRO</div>
+          <div class="pv-tag">油分分解洗浄剤｜250g</div>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -295,7 +352,7 @@
       <tr><th>所在地</th><td>〒179-0074 東京都練馬区春日町3-34-8 303号</td></tr>
       <tr><th>TEL</th><td>03-5241-8848</td></tr>
       <tr><th>法人番号</th><td>8011601023802</td></tr>
-      <tr><th>事業内容</th><td>業務改善・業務プロセス構築／マーケティング支援／人材育成／健康食品事業（マーベラスワン乳酸菌の企画・開発・販売）</td></tr>
+      <tr><th>事業内容</th><td>業務改善・業務プロセス構築／マーケティング支援／人材育成／自社製品事業（マーベラスワン乳酸菌・グリストバニッシュPRO の企画・開発・販売）</td></tr>
       <tr><th>主力製品</th><td><a class="gold" href="marvelousone/" style="text-decoration:underline">マーベラスワン乳酸菌（MarvelousOne）</a></td></tr>
       <tr><th>公式サイト</th><td>www.limitbreak.co.jp</td></tr>
     </table>
@@ -325,7 +382,8 @@
       <h4>メニュー</h4>
       <a href="#message">メッセージ</a><br>
       <a href="#business">事業領域</a><br>
-      <a href="marvelousone/">製品（マーベラスワン乳酸菌）</a><br>
+      <a href="marvelousone/">マーベラスワン乳酸菌</a><br>
+      <a href="grist-vanish-pro/">グリストバニッシュPRO</a><br>
       <a href="#company">会社概要</a>
     </div>
     <div>
