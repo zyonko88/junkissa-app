@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吉本歯科医院 受付・会計業務マニュアル（保険／自費・レセプト入力）</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="歯科医院の受付会計業務一覧と、保険治療・自費治療の会計、レセプト入力の手順をまとめた院内マニュアル。">
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#fff; --ink:#1c1b19; --sub:#5d5b56; --line:#e3e1dc;
+  --accent:#0f5c4a; --accent-soft:#e7f1ee; --warn:#8a5a00; --warn-soft:#fdf4e3;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans JP",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px; line-height:1.85; -webkit-text-size-adjust:100%;
+}
+.wrap{display:flex; gap:32px; max-width:1240px; margin:0 auto; padding:0 20px 80px}
+
+/* ===== ヘッダー ===== */
+header.top{
+  background:var(--accent); color:#fff; padding:26px 20px 22px; margin-bottom:28px;
+  border-bottom:4px solid #0a4437;
+}
+header.top .inner{max-width:1200px; margin:0 auto}
+header.top .eyebrow{font-size:.78rem; letter-spacing:.18em; opacity:.85; margin:0 0 6px}
+header.top h1{font-size:1.5rem; line-height:1.5; margin:0 0 10px; font-weight:700}
+header.top .meta{font-size:.85rem; opacity:.9; margin:0}
+.btn-print{
+  display:inline-block; margin-top:14px; background:#fff; color:var(--accent);
+  border:0; border-radius:6px; padding:9px 18px; font-size:.9rem; font-weight:700;
+  cursor:pointer; font-family:inherit;
+}
+.btn-print:hover{background:#eef6f4}
+
+/* ===== 目次サイドバー ===== */
+nav.toc{
+  flex:0 0 268px; position:sticky; top:20px; align-self:flex-start;
+  max-height:calc(100vh - 40px); overflow-y:auto;
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 16px;
+  font-size:.86rem; line-height:1.6;
+}
+nav.toc h2{font-size:.8rem; letter-spacing:.1em; color:var(--sub); margin:0 0 10px; font-weight:700}
+nav.toc a{display:block; color:var(--ink); text-decoration:none; padding:4px 6px; border-radius:5px}
+nav.toc a:hover{background:var(--accent-soft); color:var(--accent)}
+nav.toc a.lv3{padding-left:18px; font-size:.82rem; color:var(--sub)}
+
+/* ===== 本文 ===== */
+main{
+  flex:1 1 auto; min-width:0; background:var(--panel);
+  border:1px solid var(--line); border-radius:10px; padding:34px 38px 56px;
+  overflow-wrap:anywhere;   /* 記入欄の全角スペース連続で横スクロールしないように */
+}
+main h1{font-size:1.42rem; line-height:1.6; margin:0 0 22px; padding-bottom:14px; border-bottom:3px solid var(--accent)}
+main h2{
+  font-size:1.18rem; margin:44px 0 16px; padding:10px 14px;
+  background:var(--accent); color:#fff; border-radius:6px; line-height:1.5;
+}
+main h3{font-size:1.03rem; margin:30px 0 12px; padding-left:11px; border-left:5px solid var(--accent); line-height:1.5}
+main h4{font-size:.97rem; margin:22px 0 8px; color:var(--accent)}
+main p{margin:0 0 14px}
+main a{color:var(--accent)}
+hr{border:0; border-top:1px solid var(--line); margin:34px 0}
+strong{font-weight:700}
+code{font-family:var(--mono); background:#f0efec; padding:1px 5px; border-radius:4px; font-size:.9em}
+pre{
+  background:#1f1e1c; color:#eae7e1; padding:16px 18px; border-radius:8px;
+  overflow-x:auto; font-size:.83rem; line-height:1.7;
+}
+pre code{background:none; color:inherit; padding:0}
+blockquote{
+  margin:18px 0; padding:14px 18px; background:var(--warn-soft);
+  border-left:5px solid var(--warn); border-radius:0 6px 6px 0;
+}
+blockquote > :last-child{margin-bottom:0}
+
+ul,ol{margin:0 0 16px; padding-left:1.5em}
+li{margin:5px 0}
+ul.checklist{list-style:none; padding-left:2px}
+ul.checklist li{position:relative; padding-left:1.9em}
+ul.checklist li::before{
+  content:""; position:absolute; left:0; top:.45em; width:1.05em; height:1.05em;
+  border:2px solid var(--accent); border-radius:3px; background:#fff;
+}
+
+/* ===== 表 ===== */
+.table-scroll{overflow-x:auto; margin:0 0 20px; -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse; width:100%; font-size:.87rem; line-height:1.65; min-width:520px}
+th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+th{background:var(--accent-soft); color:#0b4437; font-weight:700; white-space:nowrap}
+tbody tr:nth-child(even){background:#faf9f7}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column; padding:0 14px 60px}
+  nav.toc{position:static; flex:none; width:100%; max-height:320px}
+  main{padding:24px 18px 40px}
+  main h1{font-size:1.24rem}
+}
+
+/* ===== 印刷（A4） ===== */
+@media print{
+  @page{size:A4; margin:14mm 12mm}
+  body{background:#fff; font-size:10.5pt; line-height:1.7}
+  header.top{background:#fff !important; color:#000; border-bottom:2px solid #000; padding:0 0 10px; margin-bottom:14px}
+  header.top .btn-print, nav.toc{display:none !important}
+  .wrap{display:block; max-width:none; padding:0}
+  main{border:0; border-radius:0; padding:0; background:#fff}
+  main h2{
+    background:#fff !important; color:#000; border:0; border-bottom:2px solid #000;
+    border-radius:0; padding:0 0 4px; page-break-before:always; page-break-after:avoid;
+  }
+  main h1 + h2, main h2:first-of-type{page-break-before:auto}
+  main h3,main h4{page-break-after:avoid}
+  table,pre,blockquote,ul,ol{page-break-inside:avoid}
+  .table-scroll{overflow:visible}
+  table{min-width:0; font-size:9pt}
+  pre{background:#f4f4f4; color:#000; border:1px solid #ccc}
+  a{color:#000; text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <p class="eyebrow">院内マニュアル / STAFF MANUAL</p>
+    <h1>吉本歯科医院　受付・会計業務マニュアル<br>― 保険治療・自費治療の会計とレセプト入力 ―</h1>
+    <p class="meta">第1版｜受付・医療事務スタッフ向け｜印刷してファイリングしてお使いください</p>
+    <button class="btn-print" onclick="window.print()">🖨 印刷 / PDFで保存</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc"><h2>目 次</h2></nav>
+  <main id="doc">読み込み中…</main>
+</div>
+
+<script type="text/plain" id="src">
+<!--MANUAL_MD-->
+</script>
+
+<script>
+(function(){
+  var raw = document.getElementById('src').textContent;
+
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function inline(s){
+    s = esc(s);
+    s = s.replace(/&lt;br&gt;/g, '<br>');
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    return s;
+  }
+  function slug(s){
+    return s.replace(/[\s　]+/g,'').replace(/[^\wぁ-んァ-ヶ一-龠ー－0-9A-Za-z-]/g,'');
+  }
+
+  var headings = [];
+  var usedIds = {};   // 本文中の <a id="..."> と見出しのIDが重複しないようにする
+
+  function render(src){
+    var lines = src.replace(/\r/g,'').split('\n');
+    var out = [], i = 0;
+
+    while(i < lines.length){
+      var ln = lines[i];
+
+      // 空行
+      if(!ln.trim()){ i++; continue; }
+
+      // 生HTMLのアンカー行
+      if(/^<a\s+id=/.test(ln.trim())){
+        var am = ln.match(/id="([^"]+)"/);
+        if(am) usedIds[am[1]] = true;
+        out.push(ln.trim()); i++; continue;
+      }
+
+      // コードフェンス
+      if(/^```/.test(ln)){
+        var buf = []; i++;
+        while(i < lines.length && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+        i++;
+        out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+        continue;
+      }
+
+      // 見出し
+      var h = ln.match(/^(#{1,6})\s+(.*)$/);
+      if(h){
+        var lv = h[1].length, txt = h[2].trim();
+        var id = slug(txt);
+        var dup = usedIds[id];            // 直前の <a id> と同じIDなら見出しには付けない
+        if(lv === 2 || lv === 3) headings.push({lv:lv, id:id, txt:txt});
+        usedIds[id] = true;
+        out.push('<h' + lv + (dup ? '' : ' id="' + id + '"') + '>' + inline(txt) + '</h' + lv + '>');
+        i++; continue;
+      }
+
+      // 水平線
+      if(/^---+\s*$/.test(ln)){ out.push('<hr>'); i++; continue; }
+
+      // 引用
+      if(/^>\s?/.test(ln)){
+        var q = [];
+        while(i < lines.length && /^>\s?/.test(lines[i])){ q.push(lines[i].replace(/^>\s?/,'')); i++; }
+        out.push('<blockquote>' + render(q.join('\n')) + '</blockquote>');
+        continue;
+      }
+
+      // 表
+      if(/^\s*\|/.test(ln) && i + 1 < lines.length && /^\s*\|[\s:\|-]+\|\s*$/.test(lines[i+1])){
+        var cells = function(row){
+          return row.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(function(c){ return c.trim(); });
+        };
+        var head = cells(lines[i]); i += 2;
+        var body = [];
+        while(i < lines.length && /^\s*\|/.test(lines[i])){ body.push(cells(lines[i])); i++; }
+        var t = '<div class="table-scroll"><table><thead><tr>';
+        head.forEach(function(c){ t += '<th>' + inline(c) + '</th>'; });
+        t += '</tr></thead><tbody>';
+        body.forEach(function(r){
+          t += '<tr>';
+          for(var k = 0; k < head.length; k++){ t += '<td>' + inline(r[k] || '') + '</td>'; }
+          t += '</tr>';
+        });
+        out.push(t + '</tbody></table></div>');
+        continue;
+      }
+
+      // リスト（順不同・順序付き・チェックボックス、2階層まで）
+      if(/^\s*([-*]|\d+\.)\s+/.test(ln)){
+        var items = [];
+        while(i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])){
+          var m = lines[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+          items.push({indent:m[1].length, ord:/\d/.test(m[2]), text:m[3]});
+          i++;
+        }
+        out.push(buildList(items, 0).html);
+        continue;
+      }
+
+      // 段落
+      var p = [];
+      while(i < lines.length && lines[i].trim() &&
+            !/^(#{1,6}\s|>|```|---+\s*$|\s*\|)/.test(lines[i]) &&
+            !/^\s*([-*]|\d+\.)\s+/.test(lines[i]) &&
+            !/^<a\s+id=/.test(lines[i].trim())){
+        p.push(lines[i]); i++;
+      }
+      if(p.length) out.push('<p>' + inline(p.join(' ')) + '</p>');
+      else i++;
+    }
+    return out.join('\n');
+  }
+
+  function buildList(items, start){
+    var base = items[start].indent;
+    var ordered = items[start].ord;
+    var chk = /^\[[ xX]\]\s?/.test(items[start].text);
+    var html = ordered ? '<ol>' : ('<ul' + (chk ? ' class="checklist"' : '') + '>');
+    var i = start;
+    while(i < items.length && items[i].indent >= base){
+      if(items[i].indent > base){
+        var sub = buildList(items, i);
+        html = html.replace(/<\/li>$/, sub.html + '</li>');
+        i = sub.next;
+        continue;
+      }
+      var txt = items[i].text.replace(/^\[[ xX]\]\s?/, '');
+      html += '<li>' + inline(txt) + '</li>';
+      i++;
+    }
+    html += ordered ? '</ol>' : '</ul>';
+    return {html:html, next:i};
+  }
+
+  document.getElementById('doc').innerHTML = render(raw);
+
+  // 目次を生成
+  var toc = document.getElementById('toc');
+  headings.forEach(function(h){
+    if(h.txt === '目次') return;
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.txt;
+    if(h.lv === 3) a.className = 'lv3';
+    toc.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
