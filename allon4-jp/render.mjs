@@ -12,7 +12,7 @@ import path from 'node:path';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 // ES モジュールは file:// から読めないので簡易 HTTP サーバーで配信する
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
 const server = createServer(async (req, res) => {
   const rel = decodeURIComponent(req.url.split('?')[0]);
   const file = path.join(HERE, rel === '/' ? 'index.html' : rel);
