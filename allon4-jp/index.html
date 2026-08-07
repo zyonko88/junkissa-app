@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>All-on-4 歯科インプラント治療（日本語版）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:#fff; overflow:hidden; }
+  #stage {
+    position:relative; width:1920px; height:1080px; background:#fff;
+    transform-origin: top left;
+  }
+  #board { position:absolute; inset:0; }
+  #sub {
+    position:absolute; left:0; right:0; bottom:38px;
+    text-align:center;
+    font-family:'Noto Sans CJK JP','Noto Sans JP','IPAGothic',sans-serif;
+    font-size:42px; font-weight:500; line-height:1.5; color:#1a1a1a;
+    letter-spacing:.01em; padding:0 60px; white-space:nowrap;
+  }
+  #disc {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px;
+    font-family:'Noto Sans CJK JP','Noto Sans JP','IPAGothic',sans-serif;
+    font-size:40px; color:#3a3a3a; line-height:1.5; opacity:0;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="board" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="sub"></div>
+  <div id="disc"></div>
+</div>
+
+<script type="module">
+import { ITEMS, SUBS, CLEARS, DISCLAIMER, DURATION } from './scenes.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const board = document.getElementById('board');
+const subEl = document.getElementById('sub');
+const discEl = document.getElementById('disc');
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (p) => p * p * (3 - 2 * p);
+
+/* ---------- 手（描いている位置に追従） ---------- */
+const hand = document.createElementNS(NS, 'g');
+hand.setAttribute('id', 'hand');
+hand.innerHTML = `
+  <g transform="translate(-6,-4)">
+    <path d="M0,0 L10,26 C22,52 30,74 34,96 C38,120 30,140 12,150
+             C-16,166 -54,156 -66,132 C-74,116 -70,96 -62,74
+             L-40,20 C-36,10 -26,6 -20,10 L-14,4 C-10,0 -4,-2 0,0 Z"
+          fill="#fff" stroke="#1a1a1a" stroke-width="3"
+          stroke-linejoin="round"/>
+    <path d="M-40,22 C-30,40 -24,58 -22,78" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+    <path d="M-58,34 C-50,50 -44,66 -42,84" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+    <path d="M-70,52 C-64,66 -60,78 -58,92" fill="none" stroke="#1a1a1a" stroke-width="2.2"/>
+    <path d="M-2,4 L14,-16 L26,-6 L10,14 Z" fill="#1a1a1a"/>
+  </g>`;
+
+/* ---------- 各アイテムを DOM 化 ---------- */
+// 各アイテムの消滅時刻（描き始めの後に来る最初のクリア時刻）
+function endOf(item) {
+  if (item.until) return item.until;
+  for (const c of CLEARS) if (c > item.t + 0.05) return c;
+  return DURATION;
+}
+
+const nodes = [];
+
+for (const item of ITEMS) {
+  const g = document.createElementNS(NS, 'g');
+  const art = item.art;
+  let tx = `translate(${item.x},${item.y}) scale(${item.s})`;
+  if (art.rot) tx += ` rotate(${art.rot},${art.ox || 0},0)`;
+  g.setAttribute('transform', tx);
+  board.appendChild(g);
+
+  const rec = { item, g, end: endOf(item), kind: art.type || 'art', strokes: [], total: 0 };
+
+  if (art.type === 'logo') {
+    // All-on-4® ロゴ（手書き風）
+    const inner = document.createElementNS(NS, 'g');
+    inner.innerHTML = `
+      <text x="0" y="72" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900"
+            font-size="86" fill="#1a1a1a" letter-spacing="2"
+            transform="skewX(-4)">All-on-4</text>
+      <text x="378" y="30" font-family="sans-serif" font-size="34" fill="#1a1a1a">®</text>
+      <text x="72" y="112" font-family="'Noto Sans CJK JP',sans-serif" font-weight="400"
+            font-size="32" fill="#333" letter-spacing="3">treatment concept</text>`;
+    g.appendChild(inner);
+    const cp = document.createElementNS(NS, 'clipPath');
+    const cid = 'clip' + nodes.length;
+    cp.setAttribute('id', cid);
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', -20); r.setAttribute('y', -40);
+    r.setAttribute('height', 200); r.setAttribute('width', 0);
+    cp.appendChild(r);
+    board.appendChild(cp);
+    inner.setAttribute('clip-path', `url(#${cid})`);
+    rec.wipe = r;
+    rec.wipeW = 460;
+  } else {
+    for (const s of art.strokes) {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', s.d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', '#1a1a1a');
+      p.setAttribute('stroke-width', s.sw);
+      p.setAttribute('stroke-linecap', s.cap);
+      p.setAttribute('stroke-linejoin', 'round');
+      g.appendChild(p);
+      const len = p.getTotalLength() || 1;
+      p.setAttribute('stroke-dasharray', len);
+      rec.strokes.push({ el: p, len, fill: s.fill });
+      rec.total += len;
+    }
+  }
+  nodes.push(rec);
+}
+board.appendChild(hand);
+
+/* ---------- 字幕は 1 行。長い行だけ字を詰める ---------- */
+function subSize(text) {
+  const n = text.length;
+  if (n <= 30) return 42;
+  if (n <= 34) return 39;
+  if (n <= 38) return 36;
+  return 33;
+}
+
+/* ---------- 決定論的レンダラ ---------- */
+export function render(time) {
+  let handAt = null;
+
+  for (const r of nodes) {
+    const { item } = r;
+    const inMin = item.t;
+    const drawEnd = item.t + item.d;
+    const fadeStart = r.end - 0.35;
+
+    // 表示・非表示
+    if (time < inMin || time >= r.end) { r.g.style.display = 'none'; continue; }
+    r.g.style.display = '';
+
+    // 退場フェード
+    const out = time > fadeStart ? 1 - clamp((time - fadeStart) / 0.35) : 1;
+    r.g.setAttribute('opacity', out.toFixed(3));
+
+    const p = clamp((time - inMin) / item.d);
+
+    if (r.kind === 'logo') {
+      r.wipe.setAttribute('width', (ease(p) * r.wipeW).toFixed(1));
+      if (p < 1 && p > 0) {
+        handAt = { x: item.x + ease(p) * r.wipeW * item.s, y: item.y + 80 * item.s };
+      }
+      continue;
+    }
+
+    // ストロークを順番に描いていく
+    const drawn = p * r.total;
+    let acc = 0;
+    for (const s of r.strokes) {
+      const local = clamp((drawn - acc) / s.len);
+      s.el.setAttribute('stroke-dashoffset', (s.len * (1 - local)).toFixed(2));
+      if (s.fill) {
+        s.el.setAttribute('fill', s.fill);
+        s.el.setAttribute('fill-opacity', ease(local).toFixed(3));
+      }
+      // 手の位置＝いま描いている点
+      if (local > 0 && local < 1 && time < drawEnd) {
+        const pt = s.el.getPointAtLength(s.len * local);
+        let hx = item.x + pt.x * item.s;
+        let hy = item.y + pt.y * item.s;
+        handAt = { x: hx, y: hy };
+      }
+      acc += s.len;
+    }
+  }
+
+  // 手
+  if (handAt) {
+    hand.style.display = '';
+    hand.setAttribute('transform', `translate(${handAt.x.toFixed(1)},${handAt.y.toFixed(1)}) scale(0.95)`);
+  } else {
+    hand.style.display = 'none';
+  }
+
+  // 字幕
+  let txt = '';
+  for (const [a, b, s] of SUBS) if (time >= a && time < b) txt = s;
+  subEl.textContent = txt;
+  if (txt) subEl.style.fontSize = subSize(txt) + 'px';
+
+  // 注意書き
+  if (time >= 136.6) {
+    if (!discEl.dataset.built) {
+      discEl.innerHTML = DISCLAIMER.map((l) => `<div>${l}</div>`).join('');
+      discEl.dataset.built = '1';
+    }
+    discEl.style.opacity = clamp((time - 136.6) / 1.0).toFixed(3);
+  } else {
+    discEl.style.opacity = 0;
+  }
+}
+
+window.render = render;
+window.DURATION = DURATION;
+window.__ready = true;
+
+/* ---------- ブラウザで開いたときのプレビュー再生 ---------- */
+if (!navigator.webdriver) {
+  const fit = () => {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.getElementById('stage').style.transform = `scale(${k})`;
+  };
+  addEventListener('resize', fit); fit();
+  const t0 = performance.now();
+  (function loop(){
+    const t = ((performance.now() - t0) / 1000) % DURATION;
+    render(t);
+    requestAnimationFrame(loop);
+  })();
+} else {
+  render(0);
+}
+</script>
+</body>
+</html>
