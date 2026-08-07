@@ -91,7 +91,7 @@ ul.checklist li::before{
 .table-scroll{overflow-x:auto; margin:0 0 20px; -webkit-overflow-scrolling:touch}
 table{border-collapse:collapse; width:100%; font-size:.87rem; line-height:1.65; min-width:520px}
 th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
-th{background:var(--accent-soft); color:#0b4437; font-weight:700; white-space:nowrap}
+th{background:var(--accent-soft); color:#0b4437; font-weight:700; white-space:nowrap; overflow-wrap:normal}
 tbody tr:nth-child(even){background:#faf9f7}
 
 @media (max-width:900px){
@@ -117,7 +117,8 @@ tbody tr:nth-child(even){background:#faf9f7}
   main h3,main h4{page-break-after:avoid}
   table,pre,blockquote,ul,ol{page-break-inside:avoid}
   .table-scroll{overflow:visible}
-  table{min-width:0; font-size:9pt}
+  table{min-width:0; width:100%; font-size:9pt}
+  th{white-space:normal}   /* 印刷では折り返して用紙内に収める */
   pre{background:#f4f4f4; color:#000; border:1px solid #ccc}
   a{color:#000; text-decoration:none}
 }
