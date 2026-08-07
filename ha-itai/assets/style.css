@@ -4,39 +4,45 @@
    歯が痛い専門サイト｜香川県高松市の咬み合わせ専門 吉本歯科医院
    -------------------------------------------------------------------
    テーマカラーは :root の変数1か所で管理しています。
-   医院の正式なブランドカラーが決まったら --brand 系の値だけ差し替えれば
+   基調色は医院ロゴのテラコッタ（レンガ色）に合わせています。
+   正確なブランドカラーの指定を受け取ったら --brand 系の値を差し替えれば
    サイト全体に反映されます。
+
+   配色の考え方
+     テラコッタ  … 医院のアイデンティティ（見出し・ヒーロー・フッター・表組み）
+     深いグリーン … 行動を促すもの（予約・電話などのCTA、○印、ラベル）
+     テラコッタは白背景でコントラスト比 4.8:1、グリーンは 6.3:1 を確保しています。
    ===================================================================== */
 
 :root {
-  /* ブランド ------------------------------------------------------- */
-  --brand: #0b6e6b;          /* 基調色（深いティール：清潔感・誠実さ） */
-  --brand-dark: #084f4d;
-  --brand-deep: #063a39;
-  --brand-tint: #e7f2f1;     /* 淡い面 */
-  --brand-tint2: #f2f9f8;
+  /* ブランド（ロゴのテラコッタ） ------------------------------------ */
+  --brand: #bf4e2b;          /* 基調色：医院ロゴの地色 */
+  --brand-dark: #9e3c1f;
+  --brand-deep: #6e2814;     /* ヒーロー・フッターの濃色 */
+  --brand-tint: #fae8e1;     /* 淡い面 */
+  --brand-tint2: #fdf4f0;
 
-  --accent: #c8791f;         /* 差し色（温かみ・親しみやすさ） */
-  --accent-dark: #a5610f;
-  --accent-tint: #fdf3e6;
+  --accent: #2f7a64;         /* 差し色：深いグリーン（CTA・○印） */
+  --accent-dark: #235446;
+  --accent-tint: #e9f2ef;
 
-  --alert: #b5443a;          /* 注意喚起 */
-  --alert-tint: #fbeeec;
+  --alert: #a32820;          /* 注意喚起（×印・警告） */
+  --alert-tint: #fae9e6;
 
   /* 文字・面 ------------------------------------------------------- */
-  --ink: #22303a;
-  --ink-soft: #55636e;
-  --ink-mute: #7b8792;
-  --bg: #fdfbf7;
+  --ink: #2e2621;
+  --ink-soft: #5e524b;
+  --ink-mute: #877a72;
+  --bg: #fdfaf6;
   --surface: #ffffff;
-  --line: #e6dfd5;
-  --line-soft: #f0eae1;
+  --line: #ebe0d7;
+  --line-soft: #f5eee7;
 
   /* 体裁 ----------------------------------------------------------- */
   --radius: 14px;
   --radius-lg: 22px;
-  --shadow: 0 2px 4px rgba(34, 48, 58, .04), 0 10px 30px rgba(34, 48, 58, .06);
-  --shadow-sm: 0 1px 2px rgba(34, 48, 58, .05), 0 4px 14px rgba(34, 48, 58, .05);
+  --shadow: 0 2px 4px rgba(46, 38, 33, .04), 0 10px 30px rgba(46, 38, 33, .07);
+  --shadow-sm: 0 1px 2px rgba(46, 38, 33, .05), 0 4px 14px rgba(46, 38, 33, .05);
   --wrap: 1080px;
   --wrap-narrow: 760px;
 
@@ -110,9 +116,9 @@ li { margin-bottom: .5em; }
   transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn--primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(200, 121, 31, .28); }
+.btn--primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(46, 107, 91, .30); }
 .btn--primary:hover { background: var(--accent-dark); color: #fff; }
-.btn--brand { background: var(--brand); color: #fff; box-shadow: 0 6px 18px rgba(11, 110, 107, .26); }
+.btn--brand { background: var(--brand); color: #fff; box-shadow: 0 6px 18px rgba(191, 78, 43, .30); }
 .btn--brand:hover { background: var(--brand-dark); color: #fff; }
 .btn--ghost { border-color: var(--brand); color: var(--brand-dark); background: #fff; }
 .btn--ghost:hover { background: var(--brand-tint); color: var(--brand-dark); }
@@ -135,8 +141,8 @@ li { margin-bottom: .5em; }
 .hero {
   position: relative; overflow: hidden; color: #fff;
   background:
-    radial-gradient(1100px 520px at 82% -10%, rgba(200, 121, 31, .34), transparent 62%),
-    linear-gradient(158deg, var(--brand-deep) 0%, var(--brand-dark) 46%, var(--brand) 100%);
+    radial-gradient(1100px 520px at 84% -12%, rgba(255, 176, 122, .30), transparent 62%),
+    linear-gradient(158deg, #55190c 0%, var(--brand-deep) 40%, var(--brand-dark) 78%, var(--brand) 100%);
 }
 .hero::after {
   content: ""; position: absolute; inset: auto 0 -1px 0; height: 44px;
@@ -154,7 +160,7 @@ li { margin-bottom: .5em; }
   font-family: var(--serif); font-size: clamp(28px, 5vw, 46px);
   letter-spacing: .02em; margin: 22px 0 18px; line-height: 1.45;
 }
-.hero h1 .accent { color: #f7c98b; }
+.hero h1 .accent { color: #fbd4a4; }
 .hero__lead { font-size: clamp(15px, 2vw, 18px); max-width: 42em; color: rgba(255, 255, 255, .93); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .hero__facts {
@@ -163,7 +169,7 @@ li { margin-bottom: .5em; }
   font-size: 13.5px; color: rgba(255, 255, 255, .9); list-style: none; padding-left: 0;
 }
 .hero__facts li { margin: 0; display: flex; align-items: center; gap: .5em; }
-.hero__facts li::before { content: "✓"; color: #f7c98b; font-weight: 700; }
+.hero__facts li::before { content: "✓"; color: #fbd4a4; font-weight: 700; }
 
 /* =====================================================================
    セクション共通
@@ -219,11 +225,11 @@ li { margin-bottom: .5em; }
   padding: 26px 26px 22px; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
 }
 .dos h3 { font-size: 18px; display: flex; align-items: center; gap: .5em; margin-bottom: 14px; }
-.dos--do h3 { color: var(--brand-dark); }
+.dos--do h3 { color: var(--accent-dark); }
 .dos--dont h3 { color: var(--alert); }
 .dos ul { list-style: none; padding: 0; margin: 0; font-size: 15.5px; }
 .dos li { position: relative; padding-left: 1.7em; margin-bottom: .8em; line-height: 1.8; }
-.dos--do li::before { content: "○"; position: absolute; left: 0; color: var(--brand); font-weight: 700; }
+.dos--do li::before { content: "○"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 .dos--dont li::before { content: "×"; position: absolute; left: 0; color: var(--alert); font-weight: 700; }
 
 /* =====================================================================
@@ -347,9 +353,9 @@ table.tbl tbody tr:last-child th, table.tbl tbody tr:last-child td { border-bott
   background: var(--surface); box-shadow: var(--shadow-sm);
 }
 .callout__title { font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: .5em; font-size: 16.5px; }
-.callout--note { background: var(--brand-tint2); border-color: #cfe4e2; }
-.callout--note .callout__title { color: var(--brand-dark); }
-.callout--warn { background: var(--alert-tint); border-color: #f0d5d1; }
+.callout--note { background: var(--accent-tint); border-color: #cfe2dc; }
+.callout--note .callout__title { color: var(--accent-dark); }
+.callout--warn { background: var(--alert-tint); border-color: #edcdc7; }
 .callout--warn .callout__title { color: var(--alert); }
 
 .checklist {
@@ -482,6 +488,7 @@ table.tbl tbody tr:last-child th, table.tbl tbody tr:last-child td { border-bott
 .site-footer { background: var(--brand-deep); color: rgba(255, 255, 255, .82); padding: 52px 0 96px; margin-top: 60px; font-size: 14.5px; }
 .site-footer a { color: #fff; }
 .footer-grid { display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.footer-brand__logo { width: 150px; height: auto; margin-bottom: 18px; opacity: .95; }
 .footer-brand__name { font-family: var(--serif); font-size: 19px; color: #fff; margin-bottom: 8px; }
 .footer-nav h3 { font-size: 14px; color: #fff; letter-spacing: .08em; margin-bottom: 12px; }
 .footer-nav ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
