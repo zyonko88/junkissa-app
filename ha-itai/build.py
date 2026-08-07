@@ -242,6 +242,8 @@ def footer(symptom_slugs: list[str]) -> str:
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
+        <img class="footer-brand__logo" src="assets/logo-lockup.svg"
+             alt="{SITE['clinic']}（YOSHIMOTO DENTAL CLINIC）のロゴ" width="150" height="114">
         <p class="footer-brand__name">{SITE['corp']}　{SITE['clinic']}</p>
         <p>〒{SITE['postal']}　{SITE['address']}<br>TEL <a href="{SITE['tel_link']}">{SITE['tel']}</a></p>
         <p>{SITE['hours_short']}<br>休診：水曜午後・土曜午後・日曜・祝日</p>
