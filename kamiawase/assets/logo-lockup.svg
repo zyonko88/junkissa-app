@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 152" role="img" aria-labelledby="lockupTitle">
+  <title id="lockupTitle">YOSHIMOTO DENTAL CLINIC 吉本歯科医院</title>
+  <!-- ▼ 差し替えメモ ────────────────────────────────────────────────
+       いただいたロゴ画像をもとに起こした、地色なしの白バージョンです。
+       濃色の面（フッターなど）に置く用途で使っています。
+       サムネイルからの再現のため原本とは細部が異なります。公式のロゴ
+       データを受け取ったら、このファイルを置き換えてください。
+       ──────────────────────────────────────────────────────────── -->
+
+  <!-- モノグラム -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <circle cx="104" cy="30" r="12" stroke-width="5"/>
+    <path d="M104 30 V72" stroke-width="5"/>
+    <path d="M94 19.4 A13.4 13.4 0 0 0 90.1 34.6" stroke-width="5"/>
+  </g>
+
+  <!-- ワードマーク -->
+  <text x="100" y="112" text-anchor="middle" fill="#ffffff"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="20" font-weight="500" letter-spacing="2.4">YOSHIMOTO</text>
+  <text x="100" y="140" text-anchor="middle" fill="#ffffff"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="20" font-weight="500" letter-spacing="2.4">DENTAL CLINIC</text>
+</svg>
