@@ -24,7 +24,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 # 医院情報 ── ここを直すと全ページに反映されます
 # ---------------------------------------------------------------------------
 SITE = {
-    "url": "https://www.8181118.com/ha-itai/",   # 公開先が決まったら変更
+    # 公開先URL。canonical / OGP / sitemap.xml に使われます。
+    # 医院の独自ドメイン配下へ移す際は、ここを書き換えて python3 build.py を再実行してください。
+    "url": "https://zyonko88.github.io/junkissa-app/ha-itai/",
     "site_name": "歯が痛い専門サイト｜香川県高松市の咬み合わせ専門 吉本歯科医院",
     "corp": "医療法人社団吉翔会",
     "clinic": "吉本歯科医院",

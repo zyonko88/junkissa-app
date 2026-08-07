@@ -35,7 +35,7 @@ HTMLは生成物です。**直接編集せず、`pages.py`（原稿）と `build
 |---|---|---|
 | ロゴ | `assets/logo.svg` | 医院の公式ロゴが手元になかったため、暫定のマークを置いています。公式ロゴのSVG/PNGに差し替えれば、ヘッダー・フッター・ファビコンすべてに反映されます。 |
 | テーマカラー | `assets/style.css` の `:root` | `--brand` 系（基調色）と `--accent` 系（差し色）の値を変えるだけでサイト全体の配色が変わります。 |
-| 公開URL | `build.py` の `SITE["url"]` | canonical・OGP・sitemap に使われます。公開先が決まったら変更してください。 |
+| 公開URL | `build.py` の `SITE["url"]` | 現在は GitHub Pages の `https://zyonko88.github.io/junkissa-app/ha-itai/` を指しています。canonical・OGP・sitemap に使われるため、医院の独自ドメイン配下へ移す際は必ず書き換えて再ビルドしてください。 |
 | 実績の数値 | `pages.py` の `INDEX["trust"]` | 開院年数・年間の相談件数などを載せる場合は、**事実が確認できたものだけ**を追加してください。 |
 
 ## 掲載内容についての注意

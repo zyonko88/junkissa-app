@@ -21,4 +21,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://www.8181118.com/ha-itai/sitemap.xml
+Sitemap: https://zyonko88.github.io/junkissa-app/ha-itai/sitemap.xml
