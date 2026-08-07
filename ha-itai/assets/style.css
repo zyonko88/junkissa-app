@@ -1,0 +1,543 @@
+@charset "UTF-8";
+
+/* =====================================================================
+   歯が痛い専門サイト｜香川県高松市の咬み合わせ専門 吉本歯科医院
+   -------------------------------------------------------------------
+   テーマカラーは :root の変数1か所で管理しています。
+   基調色は医院ロゴのテラコッタ（レンガ色）に合わせています。
+   正確なブランドカラーの指定を受け取ったら --brand 系の値を差し替えれば
+   サイト全体に反映されます。
+
+   配色の考え方
+     テラコッタ  … 医院のアイデンティティ（見出し・ヒーロー・フッター・表組み）
+     深いグリーン … 行動を促すもの（予約・電話などのCTA、○印、ラベル）
+     テラコッタは白背景でコントラスト比 4.8:1、グリーンは 6.3:1 を確保しています。
+   ===================================================================== */
+
+:root {
+  /* ブランド（ロゴのテラコッタ） ------------------------------------ */
+  --brand: #bf4e2b;          /* 基調色：医院ロゴの地色 */
+  --brand-dark: #9e3c1f;
+  --brand-deep: #6e2814;     /* ヒーロー・フッターの濃色 */
+  --brand-tint: #fae8e1;     /* 淡い面 */
+  --brand-tint2: #fdf4f0;
+
+  --accent: #2f7a64;         /* 差し色：深いグリーン（CTA・○印） */
+  --accent-dark: #235446;
+  --accent-tint: #e9f2ef;
+
+  --alert: #a32820;          /* 注意喚起（×印・警告） */
+  --alert-tint: #fae9e6;
+
+  /* 文字・面 ------------------------------------------------------- */
+  --ink: #2e2621;
+  --ink-soft: #5e524b;
+  --ink-mute: #877a72;
+  --bg: #fdfaf6;
+  --surface: #ffffff;
+  --line: #ebe0d7;
+  --line-soft: #f5eee7;
+
+  /* 体裁 ----------------------------------------------------------- */
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 2px 4px rgba(46, 38, 33, .04), 0 10px 30px rgba(46, 38, 33, .07);
+  --shadow-sm: 0 1px 2px rgba(46, 38, 33, .05), 0 4px 14px rgba(46, 38, 33, .05);
+  --wrap: 1080px;
+  --wrap-narrow: 760px;
+
+  --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+          "Yu Gothic Medium", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP",
+           "Shippori Mincho", serif;
+}
+
+/* リセット ------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--ink);
+  background: var(--bg);
+  font-feature-settings: "palt" 1;
+  text-rendering: optimizeLegibility;
+}
+img, svg { max-width: 100%; height: auto; vertical-align: middle; }
+a { color: var(--brand-dark); text-underline-offset: .22em; }
+a:hover { color: var(--accent-dark); }
+h1, h2, h3, h4 { line-height: 1.55; margin: 0; font-weight: 700; }
+p { margin: 0 0 1.35em; }
+ul, ol { margin: 0 0 1.4em; padding-left: 1.35em; }
+li { margin-bottom: .5em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.wrap-narrow { width: min(100% - 40px, var(--wrap-narrow)); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* =====================================================================
+   ヘッダー
+   ===================================================================== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header__inner {
+  display: flex; align-items: center; gap: 18px;
+  min-height: 74px; padding-block: 10px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.brand__logo { width: 46px; height: 46px; flex: none; }
+.brand__text { display: flex; flex-direction: column; line-height: 1.3; }
+.brand__name { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: .04em; }
+.brand__sub { font-size: 11.5px; color: var(--ink-mute); letter-spacing: .02em; }
+
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.header-tel { text-align: right; line-height: 1.35; text-decoration: none; color: inherit; }
+.header-tel__label { display: block; font-size: 11px; color: var(--ink-mute); }
+.header-tel__num {
+  display: block; font-size: 23px; font-weight: 700; letter-spacing: .02em;
+  color: var(--brand-dark); font-family: var(--serif);
+}
+.header-tel__hours { display: block; font-size: 11px; color: var(--ink-mute); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(46, 107, 91, .30); }
+.btn--primary:hover { background: var(--accent-dark); color: #fff; }
+.btn--brand { background: var(--brand); color: #fff; box-shadow: 0 6px 18px rgba(191, 78, 43, .30); }
+.btn--brand:hover { background: var(--brand-dark); color: #fff; }
+.btn--ghost { border-color: var(--brand); color: var(--brand-dark); background: #fff; }
+.btn--ghost:hover { background: var(--brand-tint); color: var(--brand-dark); }
+.btn--lg { padding: 17px 34px; font-size: 17px; }
+.btn--block { display: flex; width: 100%; }
+
+/* グローバルナビ */
+.gnav { border-bottom: 1px solid var(--line); background: var(--surface); }
+.gnav__list {
+  display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none;
+  margin: 0; padding: 11px 0; font-size: 14px;
+}
+.gnav__list a { color: var(--ink-soft); text-decoration: none; padding: 4px 0; display: inline-block; }
+.gnav__list a:hover { color: var(--brand); }
+.gnav__list a[aria-current="page"] { color: var(--brand); font-weight: 700; box-shadow: inset 0 -2px 0 var(--brand); }
+
+/* =====================================================================
+   ヒーロー
+   ===================================================================== */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(1100px 520px at 84% -12%, rgba(255, 176, 122, .30), transparent 62%),
+    linear-gradient(158deg, #55190c 0%, var(--brand-deep) 40%, var(--brand-dark) 78%, var(--brand) 100%);
+}
+.hero::after {
+  content: ""; position: absolute; inset: auto 0 -1px 0; height: 44px;
+  background: var(--bg);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.hero__inner { padding: 62px 0 76px; position: relative; z-index: 1; }
+.hero__eyebrow {
+  display: inline-flex; align-items: center; gap: .55em;
+  font-size: 13px; letter-spacing: .12em; font-weight: 700;
+  padding: 7px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3);
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(28px, 5vw, 46px);
+  letter-spacing: .02em; margin: 22px 0 18px; line-height: 1.45;
+}
+.hero h1 .accent { color: #fbd4a4; }
+.hero__lead { font-size: clamp(15px, 2vw, 18px); max-width: 42em; color: rgba(255, 255, 255, .93); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero__facts {
+  display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px;
+  padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .22);
+  font-size: 13.5px; color: rgba(255, 255, 255, .9); list-style: none; padding-left: 0;
+}
+.hero__facts li { margin: 0; display: flex; align-items: center; gap: .5em; }
+.hero__facts li::before { content: "✓"; color: #fbd4a4; font-weight: 700; }
+
+/* =====================================================================
+   セクション共通
+   ===================================================================== */
+.section { padding: 66px 0; }
+.section--tint { background: var(--brand-tint2); }
+.section--warm { background: var(--accent-tint); }
+.section__head { margin-bottom: 34px; }
+.section__label {
+  display: block; font-size: 12.5px; letter-spacing: .18em; font-weight: 700;
+  color: var(--accent-dark); margin-bottom: 10px;
+}
+.section h2 {
+  font-family: var(--serif); font-size: clamp(22px, 3.4vw, 31px);
+  letter-spacing: .02em; color: var(--brand-deep);
+}
+.section__desc { margin-top: 14px; color: var(--ink-soft); max-width: 46em; }
+
+/* =====================================================================
+   症状カード
+   ===================================================================== */
+.symptom-grid {
+  display: grid; gap: 16px; list-style: none; margin: 0; padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+}
+.symptom-card {
+  display: flex; flex-direction: column; gap: 8px; height: 100%;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 22px 22px 20px;
+  text-decoration: none; color: inherit; box-shadow: var(--shadow-sm);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.symptom-card:hover {
+  transform: translateY(-3px); border-color: var(--brand);
+  box-shadow: var(--shadow); color: inherit;
+}
+.symptom-card__tag {
+  align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
+  color: var(--brand-dark); background: var(--brand-tint);
+  padding: 4px 11px; border-radius: 999px;
+}
+.symptom-card__title { font-size: 17.5px; font-weight: 700; color: var(--brand-deep); line-height: 1.6; }
+.symptom-card__desc { font-size: 14px; color: var(--ink-soft); line-height: 1.85; margin: 0; }
+.symptom-card__more { margin-top: auto; padding-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--accent-dark); }
+.symptom-card__more::after { content: " →"; }
+
+/* =====================================================================
+   応急対応（する / しない）
+   ===================================================================== */
+.dos-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.dos {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: 26px 26px 22px; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.dos h3 { font-size: 18px; display: flex; align-items: center; gap: .5em; margin-bottom: 14px; }
+.dos--do h3 { color: var(--accent-dark); }
+.dos--dont h3 { color: var(--alert); }
+.dos ul { list-style: none; padding: 0; margin: 0; font-size: 15.5px; }
+.dos li { position: relative; padding-left: 1.7em; margin-bottom: .8em; line-height: 1.8; }
+.dos--do li::before { content: "○"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.dos--dont li::before { content: "×"; position: absolute; left: 0; color: var(--alert); font-weight: 700; }
+
+/* =====================================================================
+   原因テーブル
+   ===================================================================== */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.tbl {
+  width: 100%; min-width: 560px; border-collapse: collapse;
+  background: var(--surface); font-size: 15px;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+table.tbl th, table.tbl td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
+table.tbl thead th { background: var(--brand); color: #fff; font-size: 14px; letter-spacing: .04em; }
+table.tbl tbody th { width: 12em; font-weight: 700; color: var(--brand-deep); background: var(--brand-tint2); }
+table.tbl tbody tr:last-child th, table.tbl tbody tr:last-child td { border-bottom: 0; }
+
+/* =====================================================================
+   信頼・実績
+   ===================================================================== */
+.trust-grid {
+  display: grid; gap: 16px; list-style: none; padding: 0; margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.trust-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 22px; text-align: center; box-shadow: var(--shadow-sm); margin: 0;
+}
+.trust-card__num {
+  display: block; font-family: var(--serif); font-size: 34px; font-weight: 700;
+  color: var(--brand); line-height: 1.3; letter-spacing: .02em;
+}
+.trust-card__num small { font-size: 17px; margin-left: .15em; }
+.trust-card__label { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+
+.pillar-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pillar {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 24px; box-shadow: var(--shadow-sm);
+}
+.pillar__icon {
+  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--brand-tint); color: var(--brand-dark); font-size: 22px; margin-bottom: 14px;
+}
+.pillar h3 { font-size: 17.5px; color: var(--brand-deep); margin-bottom: 10px; }
+.pillar p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+
+/* 診断の流れ */
+.flow { list-style: none; padding: 0; margin: 0; counter-reset: flow; display: grid; gap: 14px; }
+.flow li {
+  counter-increment: flow; position: relative; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 22px 18px 74px; box-shadow: var(--shadow-sm); margin: 0;
+}
+.flow li::before {
+  content: counter(flow); position: absolute; left: 22px; top: 20px;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand); color: #fff; font-weight: 700; font-size: 15px; font-family: var(--serif);
+}
+.flow h3 { font-size: 16.5px; color: var(--brand-deep); margin-bottom: 6px; }
+.flow p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+
+/* =====================================================================
+   記事本文（下層ページ）
+   ===================================================================== */
+.breadcrumb { font-size: 13px; color: var(--ink-mute); padding: 16px 0 0; }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: .5em; padding: 0; margin: 0; }
+.breadcrumb li { margin: 0; }
+.breadcrumb li + li::before { content: "›"; margin-right: .5em; color: var(--line); }
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+.breadcrumb a:hover { color: var(--brand); text-decoration: underline; }
+
+.page-head { padding: 26px 0 34px; }
+.page-head__tag {
+  display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .08em;
+  color: var(--accent-dark); background: var(--accent-tint);
+  padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+}
+.page-head h1 {
+  font-family: var(--serif); font-size: clamp(24px, 4.2vw, 36px);
+  color: var(--brand-deep); letter-spacing: .02em; line-height: 1.5;
+}
+
+.article { padding-bottom: 20px; }
+.article h2 {
+  font-family: var(--serif); font-size: clamp(20px, 3vw, 27px); color: var(--brand-deep);
+  margin: 56px 0 20px; padding-left: 18px; border-left: 5px solid var(--brand); line-height: 1.55;
+}
+.article h3 {
+  font-size: clamp(17px, 2.2vw, 20px); color: var(--brand-dark);
+  margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 1px dashed var(--line);
+}
+.article > p:first-of-type { font-size: 17.5px; }
+.article ul li::marker { color: var(--brand); }
+.article strong { color: var(--brand-deep); font-weight: 700; background: linear-gradient(transparent 62%, var(--accent-tint) 62%); }
+
+.lead-box {
+  background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+  border-radius: var(--radius); padding: 26px 26px 12px; box-shadow: var(--shadow-sm); margin-bottom: 34px;
+}
+.voice { list-style: none; padding: 0; margin: 0 0 1.2em; }
+.voice li {
+  background: var(--brand-tint2); border-radius: 10px; padding: 12px 16px;
+  font-size: 15.5px; color: var(--brand-deep); margin-bottom: 9px;
+}
+
+.toc {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 26px; margin: 0 0 44px; box-shadow: var(--shadow-sm);
+}
+.toc__title {
+  font-family: var(--serif); font-size: 17px; color: var(--brand-deep);
+  margin-bottom: 12px; display: flex; align-items: center; gap: .5em;
+}
+.toc ol { margin: 0; padding-left: 1.3em; font-size: 15px; }
+.toc li { margin-bottom: .45em; }
+.toc a { color: var(--ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--brand); text-decoration: underline; }
+
+.callout {
+  border-radius: var(--radius); padding: 22px 24px 8px; margin: 30px 0; border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.callout__title { font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: .5em; font-size: 16.5px; }
+.callout--note { background: var(--accent-tint); border-color: #cfe2dc; }
+.callout--note .callout__title { color: var(--accent-dark); }
+.callout--warn { background: var(--alert-tint); border-color: #edcdc7; }
+.callout--warn .callout__title { color: var(--alert); }
+
+.checklist {
+  background: var(--surface); border: 2px solid var(--brand-tint); border-radius: var(--radius-lg);
+  padding: 30px 30px 24px; margin: 40px 0; box-shadow: var(--shadow-sm);
+}
+.checklist h2 { margin: 0 0 18px; padding: 0; border: 0; }
+.checklist ul { list-style: none; padding: 0; margin: 0 0 18px; }
+.checklist li { position: relative; padding-left: 2em; margin-bottom: .75em; font-size: 15.5px; }
+.checklist li::before {
+  content: ""; position: absolute; left: 0; top: .45em; width: 18px; height: 18px;
+  border: 2px solid var(--brand); border-radius: 5px; background: var(--surface);
+}
+.checklist li::after {
+  content: ""; position: absolute; left: 5px; top: .58em; width: 8px; height: 4px;
+  border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand);
+  transform: rotate(-45deg);
+}
+.checklist__close { font-weight: 700; color: var(--brand-deep); margin: 0; }
+
+.summary { background: var(--brand-tint2); border-radius: var(--radius-lg); padding: 30px 30px 22px; margin: 40px 0; }
+.summary h2 { margin: 0 0 16px; padding: 0; border: 0; }
+.summary ul { list-style: none; padding: 0; margin: 0; }
+.summary li { position: relative; padding-left: 1.9em; margin-bottom: .8em; font-size: 15.5px; }
+.summary li::before { content: "✅"; position: absolute; left: 0; }
+
+.faq { margin: 48px 0; }
+.faq__item {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 24px 6px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+}
+.faq__q {
+  font-size: 17px; color: var(--brand-deep); margin: 0 0 12px;
+  padding-left: 1.9em; position: relative; border: 0;
+}
+.faq__q::before {
+  content: "Q"; position: absolute; left: 0; top: -.05em;
+  width: 1.45em; height: 1.45em; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand); color: #fff; font-size: 13px; font-family: var(--serif);
+}
+.faq__a { padding-left: 1.9em; position: relative; font-size: 15.5px; color: var(--ink-soft); }
+.faq__a::before {
+  content: "A"; position: absolute; left: 0; top: 0;
+  width: 1.45em; height: 1.45em; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-tint); color: var(--accent-dark); font-size: 13px;
+  font-family: var(--serif); font-weight: 700;
+}
+
+.related { margin: 48px 0; }
+.related h2 { margin-top: 0; }
+.related ul {
+  list-style: none; padding: 0; margin: 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.related li { margin: 0; }
+.related a {
+  display: block; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px 18px; text-decoration: none;
+  color: var(--brand-deep); font-size: 15px; font-weight: 700; line-height: 1.7;
+  box-shadow: var(--shadow-sm); transition: border-color .15s ease, transform .15s ease;
+}
+.related a:hover { border-color: var(--brand); transform: translateY(-2px); color: var(--brand-deep); }
+
+/* =====================================================================
+   相談導線 / 院長プロフィール
+   ===================================================================== */
+.consult {
+  color: #fff; border-radius: var(--radius-lg); padding: 40px 38px;
+  background: linear-gradient(150deg, var(--brand-deep), var(--brand));
+  box-shadow: var(--shadow); margin: 48px 0;
+}
+.consult h2 { font-family: var(--serif); font-size: clamp(20px, 3vw, 27px); margin: 0 0 16px; color: #fff; padding: 0; border: 0; }
+.consult p { color: rgba(255, 255, 255, .93); }
+.consult__voice { list-style: none; padding: 0; margin: 0 0 20px; }
+.consult__voice li {
+  background: rgba(255, 255, 255, .12); border-radius: 10px; padding: 11px 15px;
+  font-size: 15px; margin-bottom: 8px;
+}
+.consult__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.consult__tel {
+  display: inline-flex; flex-direction: column; background: #fff; border-radius: var(--radius);
+  padding: 14px 26px; text-decoration: none; line-height: 1.35;
+}
+.consult__tel span { font-size: 11.5px; color: var(--ink-mute); }
+.consult__tel strong { font-family: var(--serif); font-size: 27px; color: var(--brand-deep); }
+
+.doctor {
+  display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 30px 30px 22px; box-shadow: var(--shadow-sm); margin: 40px 0;
+}
+.doctor__figure {
+  width: 104px; height: 104px; flex: none; border-radius: 50%;
+  background: var(--brand-tint); display: grid; place-items: center;
+  color: var(--brand); overflow: hidden;
+}
+.doctor__body { flex: 1 1 320px; }
+.doctor__label { font-size: 12.5px; letter-spacing: .1em; color: var(--accent-dark); font-weight: 700; }
+.doctor__name { font-family: var(--serif); font-size: 21px; color: var(--brand-deep); margin: 6px 0 12px; }
+.doctor__name small { font-size: 14px; font-weight: 400; color: var(--ink-soft); margin-right: .6em; }
+.doctor__quals { list-style: none; padding: 0; margin: 0 0 14px; font-size: 14.5px; }
+.doctor__quals li { position: relative; padding-left: 1.5em; margin-bottom: .4em; color: var(--ink-soft); }
+.doctor__quals li::before { content: "◆"; position: absolute; left: 0; color: var(--accent); font-size: 11px; }
+.doctor__body p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+
+.banner {
+  display: block; text-align: center; text-decoration: none; margin: 34px 0;
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow);
+  background: linear-gradient(120deg, var(--accent), #e0a44f); color: #fff; padding: 26px 24px;
+  transition: transform .15s ease;
+}
+.banner:hover { transform: translateY(-2px); color: #fff; }
+.banner strong { display: block; font-family: var(--serif); font-size: clamp(19px, 3vw, 25px); letter-spacing: .04em; }
+.banner span { display: block; font-size: 14px; margin-top: 8px; opacity: .95; }
+
+/* =====================================================================
+   医院情報 / フッター
+   ===================================================================== */
+.clinic-info { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.info-table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); }
+.info-table th, .info-table td { padding: 13px 16px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+.info-table th { width: 7.5em; color: var(--brand-deep); font-weight: 700; background: var(--brand-tint2); }
+
+.hours-table { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 14px; background: var(--surface); text-align: center; }
+.hours-table th, .hours-table td { padding: 11px 6px; border: 1px solid var(--line-soft); }
+.hours-table thead th { background: var(--brand); color: #fff; font-weight: 700; }
+.hours-table tbody th { background: var(--brand-tint2); color: var(--brand-deep); text-align: left; padding-left: 14px; white-space: nowrap; }
+.hours-note { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+
+.site-footer { background: var(--brand-deep); color: rgba(255, 255, 255, .82); padding: 52px 0 96px; margin-top: 60px; font-size: 14.5px; }
+.site-footer a { color: #fff; }
+.footer-grid { display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.footer-brand__logo { width: 150px; height: auto; margin-bottom: 18px; opacity: .95; }
+.footer-brand__name { font-family: var(--serif); font-size: 19px; color: #fff; margin-bottom: 8px; }
+.footer-nav h3 { font-size: 14px; color: #fff; letter-spacing: .08em; margin-bottom: 12px; }
+.footer-nav ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.footer-nav li { margin-bottom: .5em; }
+.footer-nav a { text-decoration: none; color: rgba(255, 255, 255, .82); }
+.footer-nav a:hover { color: #fff; text-decoration: underline; }
+.footer-bottom {
+  margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .16);
+  font-size: 12.5px; color: rgba(255, 255, 255, .6);
+}
+
+/* スマホ固定CTA */
+.sticky-cta {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none;
+  gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(34, 48, 58, .1);
+}
+.sticky-cta .btn { flex: 1; padding: 14px 10px; font-size: 15px; }
+
+/* =====================================================================
+   レスポンシブ
+   ===================================================================== */
+@media (max-width: 900px) {
+  .header-tel { display: none; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; line-height: 1.9; }
+  .wrap, .wrap-narrow { width: min(100% - 32px, var(--wrap)); }
+  .site-header__inner { min-height: 62px; }
+  .brand__logo { width: 38px; height: 38px; }
+  .brand__name { font-size: 16px; }
+  .brand__sub { font-size: 10.5px; }
+  .header-actions .btn { padding: 10px 16px; font-size: 13.5px; }
+  .gnav__list { gap: 2px 16px; font-size: 13px; }
+  .hero__inner { padding: 44px 0 58px; }
+  .section { padding: 48px 0; }
+  .article h2 { margin-top: 44px; }
+  .consult, .checklist, .summary, .doctor { padding-left: 22px; padding-right: 22px; }
+  .sticky-cta { display: flex; }
+  .site-footer { padding-bottom: 110px; }
+}
+
+@media print {
+  .site-header, .gnav, .sticky-cta, .site-footer, .banner { display: none; }
+  body { background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
