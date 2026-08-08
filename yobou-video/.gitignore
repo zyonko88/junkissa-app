@@ -1,0 +1,5 @@
+# make-voice.mjs で作り直せるので追跡しない
+.voice/
+narration.wav
+# render.mjs の中間出力
+silent.mp4
