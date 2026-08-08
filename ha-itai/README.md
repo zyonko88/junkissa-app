@@ -10,6 +10,8 @@
 ha-itai/
 ├── build.py          ビルドスクリプト（医院情報・共通レイアウト・構造化データ）
 ├── pages.py          原稿データ（トップ＋症状別16ページの本文すべて）
+├── topdf.mjs         全ページを印刷レビュー用PDFに書き出すスクリプト
+├── print/            書き出したPDF（A4縦・合計153枚）
 ├── assets/
 │   ├── style.css     デザイン（テーマカラーは :root の変数1か所で管理）
 │   └── logo.svg      ロゴマーク ※暫定（下記「差し替えが必要なもの」参照）
@@ -28,6 +30,18 @@ python3 build.py     # 17ページ + sitemap.xml + robots.txt を再生成
 
 HTMLは生成物です。**直接編集せず、`pages.py`（原稿）と `build.py`（レイアウト）を直してから
 再ビルドしてください。**
+
+## 印刷レビュー用PDF
+
+紙で改善点を洗い出すためのPDFを `print/` に置いています。
+
+```bash
+cd ha-itai
+npm install pdf-lib
+CHROME_PATH=/path/to/chrome node topdf.mjs   # print/ に再生成
+```
+
+出力の設定と収録ページは `print/README.md` を参照してください。
 
 ## 差し替えが必要なもの
 
