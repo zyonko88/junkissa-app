@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>歯を失わないために ― 吉本歯科医院</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:#fff; overflow:hidden; }
+  #stage {
+    position:relative; width:1920px; height:1080px;
+    background:#fffdfa; transform-origin: top left; overflow:hidden;
+    font-family:'Noto Sans CJK JP','Noto Sans JP','IPAGothic',sans-serif;
+  }
+  .cut { position:absolute; transform-origin:center center; will-change:transform,opacity; }
+  .cut img { display:block; height:100%; width:auto; }
+
+  #sub {
+    position:absolute; left:0; right:0; bottom:52px; text-align:center;
+    font-size:44px; font-weight:500; color:#2b2320; letter-spacing:.01em;
+    white-space:nowrap; text-shadow:0 2px 10px #fffdfa, 0 0 24px #fffdfa;
+  }
+  #titles {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:22px; opacity:0;
+  }
+  /* エンドは画像と重ならないよう上に寄せる */
+  #titles.top { justify-content:flex-start; padding-top:110px; gap:16px; }
+  #titles.top .l1 { font-size:62px; }
+  #titles.top .l2 { font-size:34px; }
+  #titles .l1 { font-size:74px; font-weight:700; color:#8d2231; letter-spacing:.06em; }
+  #titles .l2 { font-size:44px; font-weight:400; color:#4a3f3a; letter-spacing:.04em; }
+  #credit {
+    position:absolute; left:0; right:0; bottom:120px; text-align:center; opacity:0;
+    color:#4a3f3a;
+  }
+  #credit .n { font-size:40px; font-weight:600; margin-bottom:12px; color:#2b2320; }
+  #credit .q { font-size:27px; line-height:1.7; color:#5c514b; }
+  /* 下部の帯（字幕の下敷き） */
+  #band {
+    position:absolute; left:0; right:0; bottom:0; height:190px;
+    background:linear-gradient(to top, #fffdfa 55%, rgba(255,253,250,0));
+    pointer-events:none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cuts"></div>
+  <div id="band"></div>
+  <div id="sub"></div>
+  <div id="titles"></div>
+  <div id="credit"></div>
+</div>
+
+<script type="module">
+import { CUTS, SUBS, TITLES, CREDIT, DURATION } from './scenes.js';
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (p) => p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;   // easeInOutQuad
+
+const cutsEl = document.getElementById('cuts');
+const subEl = document.getElementById('sub');
+const titlesEl = document.getElementById('titles');
+const creditEl = document.getElementById('credit');
+
+const IN = 0.9, OUT = 0.7;   // フェードイン／アウトの秒数
+
+/* ---------- カットを DOM 化 ---------- */
+const nodes = CUTS.map((c) => {
+  const d = document.createElement('div');
+  d.className = 'cut';
+  d.style.height = c.h + 'px';
+  const img = document.createElement('img');
+  img.src = 'img/' + c.src;
+  d.appendChild(img);
+  cutsEl.appendChild(d);
+  return { c, el: d };
+});
+
+/* ---------- 見出し ---------- */
+creditEl.innerHTML =
+  `<div class="n">${CREDIT.lines[0]}</div>` +
+  CREDIT.lines.slice(1).map((l) => `<div class="q">${l}</div>`).join('');
+
+let lastTitleKey = '';
+
+/* ---------- 決定論的レンダラ ---------- */
+export function render(time) {
+  /* --- 画像カット --- */
+  for (const { c, el } of nodes) {
+    const end = c.t + c.dur;
+    if (time < c.t - 0.01 || time >= end) { el.style.display = 'none'; continue; }
+    el.style.display = '';
+
+    const p = clamp((time - c.t) / c.dur);              // 0→1（表示中の進み）
+    const fin = clamp((time - c.t) / IN);               // 入りのフェード
+    const fout = 1 - clamp((time - (end - OUT)) / OUT); // 抜けのフェード
+    const op = Math.min(ease(fin), ease(fout));
+
+    // 入りの動き
+    let dx = 0, dy = 0;
+    const slide = (1 - ease(fin)) * 70;
+    if (c.fx === 'slideL') dx = -slide;
+    else if (c.fx === 'slideR') dx = slide;
+    else if (c.fx === 'up') dy = slide;
+
+    // ゆっくり拡大
+    const sc = 1 + (c.zoom - 1) * p;
+    const w = el.offsetWidth || 0;
+
+    el.style.opacity = op.toFixed(3);
+    el.style.left = (c.x - w / 2 + dx).toFixed(1) + 'px';
+    el.style.top = (c.y - c.h / 2 + dy).toFixed(1) + 'px';
+    el.style.transform = `scale(${sc.toFixed(4)})`;
+  }
+
+  /* --- 字幕 --- */
+  let txt = '', sOp = 0;
+  for (const [a, b, s] of SUBS) {
+    if (time >= a - 0.25 && time < b + 0.25) {
+      txt = s;
+      sOp = Math.min(clamp((time - (a - 0.25)) / 0.25), 1 - clamp((time - b) / 0.25));
+    }
+  }
+  if (txt) {
+    subEl.textContent = txt;
+    subEl.style.fontSize = (txt.length <= 26 ? 46 : txt.length <= 32 ? 42 : 37) + 'px';
+  }
+  subEl.style.opacity = sOp.toFixed(3);
+
+  /* --- 見出し（タイトル・エンド） --- */
+  let tOp = 0, key = '', kind = '';
+  for (const [a, b, lines, k] of TITLES) {
+    if (time >= a && time < b) {
+      key = lines.join('|'); kind = k;
+      tOp = Math.min(clamp((time - a) / 0.8), 1 - clamp((time - (b - 0.8)) / 0.8));
+    }
+  }
+  if (key && key !== lastTitleKey) {
+    const lines = key.split('|');
+    titlesEl.className = kind === 'outro' ? 'top' : '';
+    titlesEl.innerHTML =
+      `<div class="l1">${lines[0]}</div>` +
+      lines.slice(1).map((l) => `<div class="l2">${l}</div>`).join('');
+    lastTitleKey = key;
+  }
+  titlesEl.style.opacity = tOp.toFixed(3);
+
+  /* --- 院長クレジット --- */
+  creditEl.style.opacity = time >= CREDIT.t
+    ? clamp((time - CREDIT.t) / 1.0).toFixed(3)
+    : 0;
+
+  /* --- 字幕の下敷きは字幕があるときだけ --- */
+  document.getElementById('band').style.opacity = (sOp > 0 ? 1 : 0);
+}
+
+window.render = render;
+window.DURATION = DURATION;
+
+/* すべての画像を読み終えてから合図を出す（コマ落ち防止） */
+Promise.all(
+  [...document.images].map((im) =>
+    im.complete ? Promise.resolve() : new Promise((r) => { im.onload = im.onerror = r; })
+  )
+).then(() => { render(0); window.__ready = true; });
+
+/* ---------- ブラウザで開いたときのプレビュー再生 ---------- */
+if (!navigator.webdriver) {
+  const fit = () => {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.getElementById('stage').style.transform = `scale(${k})`;
+  };
+  addEventListener('resize', fit); fit();
+  const t0 = performance.now();
+  (function loop() {
+    render(((performance.now() - t0) / 1000) % DURATION);
+    requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>
