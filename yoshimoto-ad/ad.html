@@ -50,15 +50,15 @@ body.mode-bleed .brand{background:transparent}
 }
 
 /* 左：ロゴパネル ------------------------------------------------------
-   ▼ 公式ロゴデータを受け取ったら、この .brand の中身を差し替えてください。
-     マーク付きロゴにする場合は .wordmark の上に <svg> を置き、
-     .brand の gap で間隔を調整すれば、他は触らずに済みます。      */
+   ロゴマークは入れず、ロゴタイプ（YOSHIMOTO DENTAL CLINIC）のみの構成。
+   マークを入れる場合は .wordmark の上に <svg> を置き、.brand の gap で
+   間隔を調整すれば、他は触らずに済みます。                        */
 .brand{
   width:31mm; flex:0 0 31mm; background:var(--panel);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:3.0mm;
+  gap:3.4mm;
 }
-.mark{display:block;width:7.8mm;height:12.0mm}
+.brand hr{border:0;width:11mm;height:.16mm;background:rgba(255,255,255,.55)}
 .wordmark{text-align:center;color:#fff;font-family:Inter,sans-serif}
 .wordmark .n1{
   display:block;font-weight:600;font-size:3.0mm;line-height:1;
@@ -121,21 +121,12 @@ body.variant-b{
   <div class="ad">
 
     <div class="brand">
-      <!-- ▼ ロゴマーク（暫定）
-           いただいたロゴ画像を目視で読み取って描き起こしたものです。
-           公式のロゴデータ（AI・SVG・EPS・透過PNG）を受け取ったら、
-           この <svg> ごと差し替えれば、他は触らずに反映されます。 -->
-      <svg class="mark" viewBox="20 9.5 24.5 38" role="img" aria-label="吉本歯科医院">
-        <g fill="none" stroke="#fff" stroke-linecap="round">
-          <circle cx="34" cy="23.5" r="8.4" stroke-width="3.2"/>
-          <path d="M34 23.5 V45.5" stroke-width="3.2"/>
-          <path d="M32.4 11.2 A12.3 12.3 0 0 0 23.9 29.8" stroke-width="3.0"/>
-        </g>
-      </svg>
+      <hr>
       <p class="wordmark">
         <span class="n1">YOSHIMOTO</span>
         <span class="n2">DENTAL CLINIC</span>
       </p>
+      <hr>
     </div>
 
     <div class="body">
