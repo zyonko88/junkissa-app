@@ -107,6 +107,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
   <p class="lead">
     横100mm × 縦47mm。ロゴ／咬み合わせ専門／吉本歯科医院／TEL 087-818-1118／
     https://www.8181118.com/ の5点を収めた、名刺サイズ帯の広告です。
+    和文・数字は明朝（Shippori Mincho B1）。細い横画と広い字間で落ち着いた高級感を出しています。
   </p>
 </header>
 
@@ -157,16 +158,16 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
       <td><span class="sw" style="background:#2e2621"></span><code>#2E2621</code>
         ／ <span class="sw" style="background:#6b5c53"></span><code>#6B5C53</code>（URL）</td>
     </tr>
-    <tr><th>書体</th><td>見出し：Noto Serif JP Bold ／ 「咬み合わせ専門」：Noto Sans JP Bold
-      ／ 欧文・数字：Inter Bold・Medium</td></tr>
-    <tr><th>文字のアウトライン</th><td>PDFは文字が図形（ベクター）として書き出されています。
-      印刷会社側でのフォント環境は不要です</td></tr>
+    <tr><th>書体</th><td>和文・数字：Shippori Mincho B1（明朝）SemiBold・Medium
+      ／ ロゴタイプ：Inter SemiBold・Medium</td></tr>
+    <tr><th>フォント埋め込み</th><td>PDFには使用文字だけのサブセットが埋め込み済み。
+      文字はベクターのままなので、印刷会社側のフォント環境は不要です</td></tr>
   </tbody>
 </table>
 
 <h2>掲載内容</h2>
 <ul class="notes">
-  <li>ロゴマーク＋ YOSHIMOTO DENTAL CLINIC</li>
+  <li>ロゴタイプ（YOSHIMOTO DENTAL CLINIC）</li>
   <li>咬み合わせ専門</li>
   <li>吉本歯科医院</li>
   <li>TEL 087-818-1118</li>
@@ -175,9 +176,12 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
 
 <h2>ご確認いただきたい点</h2>
 <ul class="notes">
-  <li><strong>ロゴマークについて。</strong>いただいた画像（小さなサムネイル）から起こした
-    再現データを使っています。公式のロゴデータ（Illustrator形式・SVG・透過PNGなど）を
-    お預かりできれば、そちらに差し替えて書き出し直します。</li>
+  <li><strong>ロゴマークが未反映です。</strong>いただいた画像は小さなサムネイルのため、
+    マーク部分を正確に再現できませんでした。誤った形のまま印刷されないよう、現在は
+    ロゴタイプ（YOSHIMOTO DENTAL CLINIC）のみで組んでいます。公式のロゴデータ
+    （Illustrator形式・SVG・EPS・透過PNGなど）をお預かりできれば、左パネルにマークを
+    入れて書き出し直します。<code>ad.html</code> の <code>.brand</code> の中だけの
+    差し替えで済みます。</li>
   <li><strong>色の刷り上がりについて。</strong>PDFはRGBです。オフセット印刷でCMYK変換が必要な
     場合、テラコッタは沈みやすい色なので、印刷会社に「画面の #BF4E2B に近づけて」と
     お伝えいただくのが確実です。</li>

@@ -7,22 +7,17 @@
 /* =====================================================================
    吉本歯科医院｜広告アートボード  仕上がり 100mm × 47mm
    ---------------------------------------------------------------------
-   ・寸法はすべて mm で指定しているので、拡大縮小しても比率が崩れません。
+   ・寸法はすべて mm 指定。拡大縮小しても比率が崩れません。
    ・body のクラスで4通りに切り替わります。
        variant-a … 白地（通常）　variant-b … テラコッタ地（反転）
        mode-trim … 仕上がりサイズ　mode-bleed … 塗り足し3mm付き(106×53mm)
-   ・書体は assets/fonts.css に必要な字だけをサブセット化して埋め込み済み。
-     ネット接続がなくても、どの端末でも同じ組み上がりになります。
+   ・和文・数字は明朝（Shippori Mincho B1）。細い横画と広い字間で
+     落ち着いた高級感を出しています。
+   ・書体は使用する文字だけをサブセット化して assets/fonts.css に埋め込み済み。
    ===================================================================== */
 
 @page { margin: 0; }
 
-:root{
-  --brand:#bf4e2b;        /* ロゴのテラコッタ */
-  --ink:#2e2621;
-  --ink-soft:#6b5c53;
-  --line:#e7dbd2;
-}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
 body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
@@ -51,61 +46,73 @@ body.mode-bleed .brand{background:transparent}
 .ad{
   width:100mm; height:47mm; display:flex; overflow:hidden;
   background:var(--page); color:var(--ink);
-  font-family:Inter,"Noto Sans JP",sans-serif;
+  font-family:"Shippori Mincho B1",serif;
 }
 
-/* 左：ロゴパネル */
+/* 左：ロゴパネル ------------------------------------------------------
+   ▼ 公式ロゴデータを受け取ったら、この .brand の中身を差し替えてください。
+     マーク付きロゴにする場合は .wordmark の上に <svg> を置き、
+     .brand の gap で間隔を調整すれば、他は触らずに済みます。      */
 .brand{
   width:31mm; flex:0 0 31mm; background:var(--panel);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:3.1mm;
+  gap:3.4mm;
 }
-.mark{width:9.6mm;height:13.1mm;display:block}
-.wordmark span{
-  display:block; text-align:center; color:#fff;
-  font-weight:700; font-size:2.35mm; line-height:1.45;
-  letter-spacing:.48mm; text-indent:.48mm;
+.brand hr{border:0;width:11mm;height:.16mm;background:rgba(255,255,255,.55)}
+.wordmark{text-align:center;color:#fff;font-family:Inter,sans-serif}
+.wordmark .n1{
+  display:block;font-weight:600;font-size:3.0mm;line-height:1;
+  letter-spacing:.66mm;text-indent:.66mm;
+}
+.wordmark .n2{
+  display:block;margin-top:1.55mm;font-weight:500;font-size:2.35mm;line-height:1;
+  letter-spacing:.56mm;text-indent:.56mm;
 }
 
 /* 右：情報 */
 .body{
   flex:1; min-width:0;
-  padding:5.6mm 5.4mm 5.6mm 6.4mm;
+  padding:5.6mm 5.2mm 5.6mm 6.6mm;
   display:flex; flex-direction:column; justify-content:center;
 }
+
 .eyebrow{
-  display:flex; align-items:center; gap:1.9mm;
-  font-family:"Noto Sans JP",sans-serif; font-weight:700;
-  font-size:3.05mm; line-height:1; letter-spacing:.45mm; color:var(--accent);
+  display:flex; align-items:center; gap:2.2mm;
+  font-weight:500; font-size:2.95mm; line-height:1;
+  letter-spacing:.85mm; text-indent:.85mm; color:var(--accent);
 }
-.eyebrow i{display:block;width:4.6mm;height:.4mm;background:var(--accent);flex:0 0 auto}
+.eyebrow i{display:block;width:5.4mm;height:.18mm;background:var(--accent);flex:0 0 auto}
 
 .name{
-  margin-top:2.5mm;
-  font-family:"Noto Serif JP",serif; font-weight:700;
-  font-size:8.6mm; line-height:1.06; letter-spacing:.3mm; color:var(--ink);
+  margin-top:3.2mm;
+  font-weight:600; font-size:8.2mm; line-height:1.04;
+  letter-spacing:.55mm; text-indent:.55mm; color:var(--ink);
 }
 
-.contact{margin-top:3.5mm;padding-top:3.0mm;border-top:.22mm solid var(--line)}
-.tel{display:flex;align-items:baseline;gap:1.5mm}
-.tel .lbl{font-weight:700;font-size:2.45mm;line-height:1;letter-spacing:.55mm;color:var(--accent)}
+.contact{margin-top:4.0mm;padding-top:3.2mm;border-top:.16mm solid var(--line)}
+.tel{display:flex;align-items:baseline;gap:1.9mm}
+.tel .lbl{
+  font-weight:500;font-size:2.5mm;line-height:1;
+  letter-spacing:.62mm;text-indent:.62mm;color:var(--accent);
+}
 .tel .num{
-  font-weight:700;font-size:5.5mm;line-height:1;letter-spacing:-.02mm;
-  color:var(--ink);font-variant-numeric:tabular-nums;
+  font-weight:600;font-size:5.9mm;line-height:1;letter-spacing:.12mm;
+  color:var(--ink);font-variant-numeric:tabular-nums lining-nums;
 }
 .url{
-  margin-top:1.8mm;
-  font-weight:500;font-size:2.75mm;line-height:1;color:var(--ink-soft);
+  margin-top:2.1mm;
+  font-weight:500;font-size:2.85mm;line-height:1;letter-spacing:.05mm;
+  color:var(--ink-soft);
 }
 
 /* ── 配色バリエーション ─────────────────────── */
 body.variant-a{
   --page:#ffffff; --panel:#bf4e2b; --accent:#bf4e2b;
-  --ink:#2e2621; --ink-soft:#6b5c53; --line:#e7dbd2;
+  --ink:#2b231e; --ink-soft:#6b5c53; --line:#e4d7cd;
 }
 body.variant-b{
-  --page:#bf4e2b; --panel:#c56040; --accent:#fbd9cc;
-  --ink:#ffffff; --ink-soft:#f6ded4; --line:#d98a70;
+  --page:#bf4e2b; --panel:#c56040; --accent:#f8d5c6;
+  --ink:#ffffff; --ink-soft:#f6ded4; --line:#d78a70;
 }
 </style>
 
@@ -114,15 +121,12 @@ body.variant-b{
   <div class="ad">
 
     <div class="brand">
-      <!-- ロゴマーク：公式ロゴデータを受け取ったら、この <svg> を差し替えるだけ -->
-      <svg class="mark" viewBox="16.5 10.0 32.8 43.5" role="img" aria-label="吉本歯科医院">
-        <g fill="none" stroke="#fff" stroke-linecap="round">
-          <circle cx="35.5" cy="24" r="9.5" stroke-width="4.2"/>
-          <path d="M35.5 24 V49" stroke-width="4.2"/>
-          <path d="M30.48 11.58 A13.4 13.4 0 0 0 23.36 29.66" stroke-width="4.0"/>
-        </g>
-      </svg>
-      <div class="wordmark"><span>YOSHIMOTO</span><span>DENTAL CLINIC</span></div>
+      <hr>
+      <p class="wordmark">
+        <span class="n1">YOSHIMOTO</span>
+        <span class="n2">DENTAL CLINIC</span>
+      </p>
+      <hr>
     </div>
 
     <div class="body">
