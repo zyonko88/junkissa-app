@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>咬み合わせ専門 吉本歯科医院｜広告 100×47mm</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+/* =====================================================================
+   吉本歯科医院｜広告アートボード  仕上がり 100mm × 47mm
+   ---------------------------------------------------------------------
+   ・寸法はすべて mm で指定しているので、拡大縮小しても比率が崩れません。
+   ・body のクラスで4通りに切り替わります。
+       variant-a … 白地（通常）　variant-b … テラコッタ地（反転）
+       mode-trim … 仕上がりサイズ　mode-bleed … 塗り足し3mm付き(106×53mm)
+   ・書体は assets/fonts.css に必要な字だけをサブセット化して埋め込み済み。
+     ネット接続がなくても、どの端末でも同じ組み上がりになります。
+   ===================================================================== */
+
+@page { margin: 0; }
+
+:root{
+  --brand:#bf4e2b;        /* ロゴのテラコッタ */
+  --ink:#2e2621;
+  --ink-soft:#6b5c53;
+  --line:#e7dbd2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+
+/* ── 台紙（塗り足しの受け皿）───────────────────── */
+.sheet{
+  position:relative; overflow:hidden;
+  width:100mm; height:47mm;
+  background:var(--page);
+}
+.sheet::before{                 /* 左パネルを断ち切りまで延長 */
+  content:""; position:absolute; left:0; top:0; bottom:0;
+  width:31mm; background:var(--panel);
+}
+.ad{position:absolute; left:0; top:0}
+
+body.mode-bleed .sheet{width:106mm;height:53mm}
+body.mode-bleed .sheet::before{width:34mm}
+body.mode-bleed .ad{left:3mm;top:3mm}
+/* 塗り足し時は台紙側だけが地色を塗る。広告本体を透明にしておくと、
+   同色どうしの境目にアンチエイリアスの筋が出ない。                */
+body.mode-bleed .ad,
+body.mode-bleed .brand{background:transparent}
+
+/* ── 広告本体 ───────────────────────────────── */
+.ad{
+  width:100mm; height:47mm; display:flex; overflow:hidden;
+  background:var(--page); color:var(--ink);
+  font-family:Inter,"Noto Sans JP",sans-serif;
+}
+
+/* 左：ロゴパネル */
+.brand{
+  width:31mm; flex:0 0 31mm; background:var(--panel);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3.1mm;
+}
+.mark{width:9.6mm;height:13.1mm;display:block}
+.wordmark span{
+  display:block; text-align:center; color:#fff;
+  font-weight:700; font-size:2.35mm; line-height:1.45;
+  letter-spacing:.48mm; text-indent:.48mm;
+}
+
+/* 右：情報 */
+.body{
+  flex:1; min-width:0;
+  padding:5.6mm 5.4mm 5.6mm 6.4mm;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.eyebrow{
+  display:flex; align-items:center; gap:1.9mm;
+  font-family:"Noto Sans JP",sans-serif; font-weight:700;
+  font-size:3.05mm; line-height:1; letter-spacing:.45mm; color:var(--accent);
+}
+.eyebrow i{display:block;width:4.6mm;height:.4mm;background:var(--accent);flex:0 0 auto}
+
+.name{
+  margin-top:2.5mm;
+  font-family:"Noto Serif JP",serif; font-weight:700;
+  font-size:8.6mm; line-height:1.06; letter-spacing:.3mm; color:var(--ink);
+}
+
+.contact{margin-top:3.5mm;padding-top:3.0mm;border-top:.22mm solid var(--line)}
+.tel{display:flex;align-items:baseline;gap:1.5mm}
+.tel .lbl{font-weight:700;font-size:2.45mm;line-height:1;letter-spacing:.55mm;color:var(--accent)}
+.tel .num{
+  font-weight:700;font-size:5.5mm;line-height:1;letter-spacing:-.02mm;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.url{
+  margin-top:1.8mm;
+  font-weight:500;font-size:2.75mm;line-height:1;color:var(--ink-soft);
+}
+
+/* ── 配色バリエーション ─────────────────────── */
+body.variant-a{
+  --page:#ffffff; --panel:#bf4e2b; --accent:#bf4e2b;
+  --ink:#2e2621; --ink-soft:#6b5c53; --line:#e7dbd2;
+}
+body.variant-b{
+  --page:#bf4e2b; --panel:#c56040; --accent:#fbd9cc;
+  --ink:#ffffff; --ink-soft:#f6ded4; --line:#d98a70;
+}
+</style>
+
+<body class="variant-a mode-trim">
+<div class="sheet">
+  <div class="ad">
+
+    <div class="brand">
+      <!-- ロゴマーク：公式ロゴデータを受け取ったら、この <svg> を差し替えるだけ -->
+      <svg class="mark" viewBox="16.5 10.0 32.8 43.5" role="img" aria-label="吉本歯科医院">
+        <g fill="none" stroke="#fff" stroke-linecap="round">
+          <circle cx="35.5" cy="24" r="9.5" stroke-width="4.2"/>
+          <path d="M35.5 24 V49" stroke-width="4.2"/>
+          <path d="M30.48 11.58 A13.4 13.4 0 0 0 23.36 29.66" stroke-width="4.0"/>
+        </g>
+      </svg>
+      <div class="wordmark"><span>YOSHIMOTO</span><span>DENTAL CLINIC</span></div>
+    </div>
+
+    <div class="body">
+      <p class="eyebrow"><i></i>咬み合わせ専門</p>
+      <h1 class="name">吉本歯科医院</h1>
+      <div class="contact">
+        <p class="tel"><span class="lbl">TEL</span><span class="num">087-818-1118</span></p>
+        <p class="url">https://www.8181118.com/</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* ?v=b で反転版、?m=bleed で塗り足し3mm付きに切り替わります。
+     （書き出しスクリプトは読み込み後に body の class を直接指定します） */
+  const q = new URLSearchParams(location.search);
+  document.body.className =
+    `variant-${q.get('v') === 'b' ? 'b' : 'a'} mode-${q.get('m') === 'bleed' ? 'bleed' : 'trim'}`;
+</script>
+</body>
+</html>

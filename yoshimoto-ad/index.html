@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>広告デザイン 100×47mm｜咬み合わせ専門 吉本歯科医院</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --brand:#bf4e2b; --brand-deep:#6e2814;
+  --ink:#2e2621; --ink-soft:#5e524b; --ink-mute:#877a72;
+  --bg:#fdfaf6; --surface:#fff; --line:#ebe0d7;
+  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",
+         "Yu Gothic Medium","Yu Gothic",Meiryo,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:48px 24px 80px}
+
+header{border-bottom:2px solid var(--brand);padding-bottom:20px;margin-bottom:40px}
+.kicker{
+  font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--brand);
+  margin:0 0 6px;
+}
+h1{font-size:clamp(22px,3.4vw,30px);line-height:1.4;margin:0;letter-spacing:.02em}
+.lead{margin:12px 0 0;color:var(--ink-soft);font-size:15px}
+
+h2{
+  font-size:17px;letter-spacing:.04em;margin:56px 0 8px;
+  padding-left:12px;border-left:4px solid var(--brand);
+}
+h2 + p{margin-top:0;color:var(--ink-soft);font-size:14px}
+
+/* 原寸プレビュー */
+.board{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:26px;margin-top:20px;
+  box-shadow:0 1px 2px rgba(46,38,33,.05),0 8px 24px rgba(46,38,33,.05);
+}
+.board + .board{margin-top:20px}
+.board h3{
+  margin:0 0 4px;font-size:15px;letter-spacing:.04em;
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+}
+.board h3 small{font-weight:400;font-size:12.5px;color:var(--ink-mute);letter-spacing:0}
+.stage{
+  margin-top:16px;overflow-x:auto;
+  /* 方眼で「原寸」であることが伝わるように */
+  background:
+    linear-gradient(#f2e9e1 1px,transparent 1px) 0 0/10mm 10mm,
+    linear-gradient(90deg,#f2e9e1 1px,transparent 1px) 0 0/10mm 10mm,
+    #f8f2ec;
+  padding:8mm;border-radius:8px;
+}
+.stage iframe{
+  display:block;width:100mm;height:47mm;border:0;
+  box-shadow:0 1px 3px rgba(46,38,33,.16),0 10px 26px rgba(46,38,33,.13);
+}
+.dl{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.dl a{
+  display:inline-block;font-size:12.5px;text-decoration:none;
+  color:var(--brand-deep);background:#fdf4f0;border:1px solid #f0d9cf;
+  border-radius:999px;padding:5px 13px;transition:.15s;
+}
+.dl a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.dl a b{font-weight:700}
+
+/* 仕様表 */
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:14px;background:var(--surface)}
+caption{text-align:left;font-size:13px;color:var(--ink-mute);padding-bottom:8px}
+th,td{border:1px solid var(--line);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#fdf4f0;font-weight:700;white-space:nowrap;width:12em}
+td code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.sw{
+  display:inline-block;width:.95em;height:.95em;border-radius:3px;
+  border:1px solid rgba(0,0,0,.12);vertical-align:-.12em;margin-right:.45em;
+}
+ul.notes{font-size:14px;color:var(--ink-soft);padding-left:1.3em;margin-top:10px}
+ul.notes li{margin-bottom:7px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute)}
+
+@media (max-width:640px){
+  .stage{padding:4mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">AD DESIGN ／ 100 × 47 mm</p>
+  <h1>咬み合わせ専門 吉本歯科医院｜広告デザイン</h1>
+  <p class="lead">
+    横100mm × 縦47mm。ロゴ／咬み合わせ専門／吉本歯科医院／TEL 087-818-1118／
+    https://www.8181118.com/ の5点を収めた、名刺サイズ帯の広告です。
+  </p>
+</header>
+
+<h2>デザイン案</h2>
+<p>下のプレビューは<strong>原寸</strong>で表示しています（背景の方眼は10mm）。</p>
+
+<div class="board">
+  <h3>A案：白地 <small>紙面になじむ標準版。雑誌・会報・チラシの広告枠向き</small></h3>
+  <div class="stage"><iframe src="ad.html?v=a" title="A案 白地" loading="lazy"></iframe></div>
+  <ul class="dl">
+    <li><a href="dist/yoshimoto-ad-100x47-a.pdf"><b>PDF</b> 仕上がり100×47mm</a></li>
+    <li><a href="dist/yoshimoto-ad-106x53-a-bleed.pdf"><b>PDF</b> 塗り足し3mm付き</a></li>
+    <li><a href="dist/yoshimoto-ad-100x47-a@350dpi.png"><b>PNG</b> 350dpi</a></li>
+    <li><a href="dist/yoshimoto-ad-a-web.png"><b>PNG</b> Web用 1200px</a></li>
+  </ul>
+</div>
+
+<div class="board">
+  <h3>B案：テラコッタ地 <small>反転版。白い紙面で目立たせたいとき向き</small></h3>
+  <div class="stage"><iframe src="ad.html?v=b" title="B案 テラコッタ地" loading="lazy"></iframe></div>
+  <ul class="dl">
+    <li><a href="dist/yoshimoto-ad-100x47-b.pdf"><b>PDF</b> 仕上がり100×47mm</a></li>
+    <li><a href="dist/yoshimoto-ad-106x53-b-bleed.pdf"><b>PDF</b> 塗り足し3mm付き</a></li>
+    <li><a href="dist/yoshimoto-ad-100x47-b@350dpi.png"><b>PNG</b> 350dpi</a></li>
+    <li><a href="dist/yoshimoto-ad-b-web.png"><b>PNG</b> Web用 1200px</a></li>
+  </ul>
+</div>
+
+<h2>仕様</h2>
+<table>
+  <caption>入稿時はこの内容をそのまま印刷会社にお伝えいただけます。</caption>
+  <tbody>
+    <tr><th>仕上がりサイズ</th><td>横 100mm × 縦 47mm</td></tr>
+    <tr><th>塗り足し</th><td>三方3mm（塗り足し版は 106mm × 53mm）</td></tr>
+    <tr><th>文字の余白</th><td>仕上がり線から最低 5.4mm（断裁位置がずれても文字は切れません）</td></tr>
+    <tr><th>カラーモード</th><td>RGB。CMYK指定が必要な場合は下記の色数値で変換をご依頼ください</td></tr>
+    <tr>
+      <th>テラコッタ</th>
+      <td><span class="sw" style="background:#bf4e2b"></span><code>#BF4E2B</code>
+        ／ R191 G78 B43 ／ CMYK目安 C0 M59 Y77 K25（医院ロゴの地色）</td>
+    </tr>
+    <tr>
+      <th>文字色</th>
+      <td><span class="sw" style="background:#2e2621"></span><code>#2E2621</code>
+        ／ <span class="sw" style="background:#6b5c53"></span><code>#6B5C53</code>（URL）</td>
+    </tr>
+    <tr><th>書体</th><td>見出し：Noto Serif JP Bold ／ 「咬み合わせ専門」：Noto Sans JP Bold
+      ／ 欧文・数字：Inter Bold・Medium</td></tr>
+    <tr><th>文字のアウトライン</th><td>PDFは文字が図形（ベクター）として書き出されています。
+      印刷会社側でのフォント環境は不要です</td></tr>
+  </tbody>
+</table>
+
+<h2>掲載内容</h2>
+<ul class="notes">
+  <li>ロゴマーク＋ YOSHIMOTO DENTAL CLINIC</li>
+  <li>咬み合わせ専門</li>
+  <li>吉本歯科医院</li>
+  <li>TEL 087-818-1118</li>
+  <li>https://www.8181118.com/</li>
+</ul>
+
+<h2>ご確認いただきたい点</h2>
+<ul class="notes">
+  <li><strong>ロゴマークについて。</strong>いただいた画像（小さなサムネイル）から起こした
+    再現データを使っています。公式のロゴデータ（Illustrator形式・SVG・透過PNGなど）を
+    お預かりできれば、そちらに差し替えて書き出し直します。</li>
+  <li><strong>色の刷り上がりについて。</strong>PDFはRGBです。オフセット印刷でCMYK変換が必要な
+    場合、テラコッタは沈みやすい色なので、印刷会社に「画面の #BF4E2B に近づけて」と
+    お伝えいただくのが確実です。</li>
+  <li><strong>掲載内容について。</strong>医療広告ガイドラインの観点から、治療効果や
+    優位性をうたう表現は入れていません。診療時間・住所・アクセスなどを追加したい場合は
+    ご指示ください（47mmの高さに収まる範囲で調整します）。</li>
+</ul>
+
+<footer>
+  データの作り直しは <code>node build.mjs</code>（Playwright / Chromium）で行えます。
+  文字や配色の調整は <code>ad.html</code> の1ファイルで完結します。
+</footer>
+
+</div>
+</body>
+</html>
