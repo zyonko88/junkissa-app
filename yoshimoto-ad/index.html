@@ -48,6 +48,14 @@ h2 + p{margin-top:0;color:var(--ink-soft);font-size:14px}
   display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
 }
 .board h3 small{font-weight:400;font-size:12.5px;color:var(--ink-mute);letter-spacing:0}
+.board.adopted{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset,
+  0 1px 2px rgba(46,38,33,.05),0 8px 24px rgba(191,78,43,.10)}
+.badge{
+  font-size:11.5px;font-weight:700;letter-spacing:.1em;line-height:1;
+  color:#fff;background:var(--brand);border-radius:999px;padding:5px 10px 4px;
+}
+.board.alt{opacity:.72}
+.board.alt:hover,.board.alt:focus-within{opacity:1}
 .stage{
   margin-top:16px;overflow-x:auto;
   /* 方眼で「原寸」であることが伝わるように */
@@ -103,10 +111,14 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
 </header>
 
 <h2>デザイン案</h2>
-<p>下のプレビューは<strong>原寸</strong>で表示しています（背景の方眼は10mm）。</p>
+<p>
+  <strong>A案（白地）を採用</strong>。下のプレビューは<strong>原寸</strong>で表示しています
+  （背景の方眼は10mm）。B案は差し替え用に残してあります。
+</p>
 
-<div class="board">
-  <h3>A案：白地 <small>紙面になじむ標準版。雑誌・会報・チラシの広告枠向き</small></h3>
+<div class="board adopted">
+  <h3><span class="badge">採用案</span>A案：白地
+    <small>紙面になじむ標準版。雑誌・会報・チラシの広告枠向き</small></h3>
   <div class="stage"><iframe src="ad.html?v=a" title="A案 白地" loading="lazy"></iframe></div>
   <ul class="dl">
     <li><a href="dist/yoshimoto-ad-100x47-a.pdf"><b>PDF</b> 仕上がり100×47mm</a></li>
@@ -116,8 +128,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
   </ul>
 </div>
 
-<div class="board">
-  <h3>B案：テラコッタ地 <small>反転版。白い紙面で目立たせたいとき向き</small></h3>
+<div class="board alt">
+  <h3>B案：テラコッタ地 <small>予備。白い紙面で目立たせたいときの反転版</small></h3>
   <div class="stage"><iframe src="ad.html?v=b" title="B案 テラコッタ地" loading="lazy"></iframe></div>
   <ul class="dl">
     <li><a href="dist/yoshimoto-ad-100x47-b.pdf"><b>PDF</b> 仕上がり100×47mm</a></li>
